@@ -1,0 +1,3 @@
+/*! ParentControl © 2026 levantu019. Giữ mọi quyền, xem LICENSE. */
+import{decode as d}from"./sheet.js";import{textFile as p}from"./split.js";export function sourcesOf({questions:a,answers:i,marks:l=[],text:m="",guide:e},t,o){const{picks:r,rest:n}=d(m),c=Object.entries(r).map(([h,b])=>`Câu ${h}: ${b}`),s=[...c,...c.length&&n?[""]:[],...n?[n]:[]].join(`
+`);return[{id:"questions",label:"📖 Đề",files:a.map(t),empty:"Không còn đề."},...e||o?[{id:"guide",label:"🔑 Đáp án",files:[...e?.text?[p(e.text,"Đáp án")]:[],...(e?.files??[]).map(t)],empty:o}]:[],...i.length||s?[{id:"answers",label:"📝 Bài làm",files:[...s?[p(s,"Phần viết")]:[],...i.map(t)]}]:[],...l.length?[{id:"marks",label:"✍️ Bài chữa",files:l.map(t)}]:[]]}

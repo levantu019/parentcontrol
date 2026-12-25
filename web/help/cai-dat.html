@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Hướng dẫn cài đặt · ParentControl</title>
+  <link rel="icon" href="../icon-180.png">
+  <link rel="stylesheet" href="help.css">
+  <script type="module" src="help.js"></script>
+</head>
+<body>
+<header class="bar"><a href="../">‹ Về app</a><a href="#muc-luc">Mục lục</a><a href="su-dung.html">Hướng dẫn sử dụng ›</a></header>
+<main>
+<h1>Hướng dẫn cài đặt</h1>
+<p class="lead">Từ lúc chưa có gì tới khi máy con được quản lý. Làm lần lượt từ trên xuống, chạm vào hình để phóng to.</p>
+<details class="toc" id="muc-luc"><summary>Mục lục</summary>
+  <ol>
+    <li><a href="#tong-quan">Hệ thống gồm những gì</a></li>
+    <li><a href="#server">Dựng server riêng, không cần máy tính</a></li>
+    <li><a href="#may-quan-ly">Máy quản lý đầu tiên (iPhone, iPad)</a></li>
+    <li><a href="#nguoi-thu-hai">Thêm người quản lý khác</a></li>
+    <li><a href="#may-con">Điện thoại của con (Android)</a></li>
+    <li><a href="#kiem-tra">Kiểm tra lại</a></li>
+    <li><a href="#sau-nay">Cập nhật, đổi máy, gỡ bỏ</a></li>
+    <li><a href="#truc-trac">Gặp trục trặc</a></li>
+  </ol>
+</details>
+
+<section>
+<h2 id="tong-quan">1. Hệ thống gồm những gì</h2>
+<p>ParentControl có ba phần, cần cài theo đúng thứ tự này:</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Phần</th><th scope="col">Chạy ở đâu</th><th scope="col">Việc của nó</th></tr></thead>
+<tbody>
+<tr><td>1. Server</td><td>Cloudflare, gói miễn phí</td><td>Nối các máy với nhau, giữ luật và lịch sử. Mỗi gia đình một server riêng, hoặc dùng chung với người thân.</td></tr>
+<tr><td>2. Máy quản lý</td><td>iPhone, iPad của bố, mẹ, anh chị</td><td>Là một trang web thêm vào Màn hình chính, dùng như một ứng dụng. Không cần tải từ App Store.</td></tr>
+<tr><td>3. Máy con</td><td>Điện thoại Android 11 trở lên</td><td>Cài hai ứng dụng: <b>ParentControl</b> và <b>Góc gia đình</b>, tải từ chính server của bạn. Không phải khôi phục cài đặt gốc, dữ liệu trên máy giữ nguyên.</td></tr>
+</tbody></table></div>
+<p><b>Không cần máy tính.</b> Cả ba phần đều làm được bằng điện thoại.</p>
+<h3>Bạn thuộc trường hợp nào?</h3>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Trường hợp</th><th scope="col">Bắt đầu từ</th></tr></thead>
+<tbody>
+<tr><td>Tự dựng server riêng cho nhà mình</td><td><a href="#server">Mục 2</a>, chỉ làm một lần. Dữ liệu nằm trong tài khoản của chính bạn.</td></tr>
+<tr><td>Người thân cho dùng chung server</td><td>Xin họ <b>địa chỉ server</b> và <b>khóa dùng một lần</b>, rồi sang <a href="#may-quan-ly">mục 3</a>. Họ tạo khóa trong ⚙ Cài đặt → 🔑 → <b>Tạo khóa cho gia đình khác</b>.</td></tr>
+<tr><td>Nhà mình đã có người lập gia đình</td><td>Xin họ một mã, rồi sang <a href="#nguoi-thu-hai">mục 4</a>.</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>Dùng chung server thì tin người giữ server.</b> Dữ liệu của mọi gia đình nằm trong tài khoản Cloudflare của người đó, và các nhà chia nhau phần miễn phí mỗi ngày. Bạn bè không ở chung nhà nên dựng riêng.</p></div>
+<h3>Chuẩn bị trước</h3>
+<ul>
+<li>iPhone, iPad dùng iOS 16.4 trở lên thì mới nhận được thông báo.</li>
+<li>Điện thoại của con, đã mở khóa, có mạng và còn nhiều pin.</li>
+<li>Một địa chỉ email, nếu bạn tự dựng server.</li>
+</ul>
+<div class="note"><p><b>Nói với con trước khi cài.</b> Ứng dụng luôn hiện thông báo rằng máy đang được quản lý, và hiện chấm đỏ mỗi khi có người xem màn hình hay camera. Cùng con đọc phần giới thiệu trong ứng dụng sẽ dễ hơn nhiều so với để con tự phát hiện.</p></div>
+</section>
+
+<section>
+<h2 id="server">2. Dựng server riêng, không cần máy tính</h2>
+<div class="note served"><p>Bạn đang đọc trang này trên một server đã chạy, địa chỉ là <code class="origin">https://ten-server-cua-ban.workers.dev</code>. Nếu đó là server của nhà bạn thì sang <a href="#may-quan-ly">mục 3</a>. Nếu là của người khác gửi cho bạn xem thì làm tiếp mục này để có server của riêng mình.</p></div>
+<p>Server chạy trên Cloudflare. Nút ở bước 3 làm thay phần khó: chép mã nguồn sang tài khoản của bạn, tạo chỗ chứa dữ liệu rồi bật server. Bạn chỉ điền hai ô.</p>
+<p>Gói miễn phí dư cho một gia đình. Hết phần miễn phí trong ngày thì server tạm nghỉ tới 07:00 sáng hôm sau, Cloudflare không tự tính tiền.</p>
+<h3>Bước 1. Tạo hai tài khoản miễn phí</h3>
+<ol><li><a href="https://github.com/signup" target="_blank" rel="noreferrer">GitHub</a>: nơi giữ bản mã nguồn của bạn.</li><li><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noreferrer">Cloudflare</a>: nơi server chạy. Nếu được hỏi thêm tên miền hay chọn gói trả tiền thì bỏ qua, server không cần tới.</li></ol>
+<p>Mở email và bấm xác nhận cho cả hai, chưa xác nhận thì bước 3 hay bị lỗi. Nên bật xác thực hai lớp: ai vào được tài khoản Cloudflare của bạn là vào được server.</p>
+<h3>Bước 2. Tạo khóa thiết lập</h3>
+<p>Khóa này chứng minh bạn là chủ server. Thiếu nó thì người lạ biết địa chỉ cũng không lập được gia đình trên server của bạn.</p>
+<div class="buttons"><button type="button" id="makeKey">🎲 Tạo khóa</button></div>
+<div id="keyMade" hidden><p><code class="address" id="newKey"></code></p><div class="buttons"><button type="button" id="copyKey">Chép khóa</button></div></div>
+<p>Cất khóa vào ứng dụng Mật khẩu hoặc Ghi chú có khóa <b>trước khi</b> sang bước 3. Khóa được tạo ngay trên máy này, không gửi đi đâu, và đóng trang là mất.</p>
+<div class="step"><div>
+<h3>Bước 3. Bấm nút dựng server</h3>
+<p>Đăng nhập Cloudflare trước, rồi bấm:</p>
+<div class="buttons"><a class="main" href="https://deploy.workers.cloudflare.com/?url=https://github.com/levantu019/parentcontrol" target="_blank" rel="noreferrer">☁ Dựng server trên Cloudflare</a></div><ol class="marks">
+  <li><b>Git account</b>: chọn GitHub rồi cho Cloudflare quyền truy cập. Cloudflare tạo một kho mới trong đó.</li>
+  <li><b>Tên dự án</b> (project hoặc Worker name): thành phần đầu của địa chỉ server. Chỉ dùng chữ thường không dấu, số và dấu gạch, ví dụ <code>nha-minh</code>. Nên tránh tên thật của con.</li>
+  <li><b>SETUP_KEY</b>: dán khóa ở bước 2.</li>
+  <li>Bấm <b>Create and deploy</b>.</li>
+</ol>
+<p>Các ô khác giữ nguyên, kể cả “Build command” và “Deploy command”.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Trang điền thông tin dựng server của Cloudflare"><img src="img/ve-dung-server.webp" alt="Trang điền thông tin dựng server của Cloudflare" width="390" height="560" loading="lazy"></button><figcaption>Hình phác theo tài liệu của Cloudflare. Trang thật bằng tiếng Anh, thứ tự các ô có thể khác. Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div>
+<h3>Bước 4. Lấy địa chỉ server</h3>
+<p>Chờ vài phút cho tới khi Cloudflare báo xong. Địa chỉ có dạng:</p>
+<p><code class="address">https://nha-minh.ten-tai-khoan.workers.dev</code></p>
+<p>Không thấy thì vào <a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">dash.cloudflare.com</a> → <b>Workers &amp; Pages</b> → bấm tên server → <b>Visit</b>. Mở địa chỉ đó: hiện khung <b>Tạo gia đình mới</b> là đã xong. Chép địa chỉ lại rồi sang <a href="#may-quan-ly">mục 3</a>.</p>
+<p>Địa chỉ vừa tạo có thể cần thêm vài phút mới mở được.</p>
+<details class="more"><summary>Nếu dựng bị lỗi</summary>
+<ul><li><b>Không chọn được GitHub, hoặc báo thiếu quyền:</b> kiểm tra đã xác nhận email của GitHub, rồi kết nối lại và cho phép mọi kho.</li><li><b>Báo tên đã dùng:</b> đổi tên dự án.</li><li><b>Dựng dở rồi dừng:</b> vào Workers &amp; Pages → tên server → <b>Deployments</b> → <b>View build history</b>, mở lần dựng bị đỏ rồi chạy lại.</li><li><b>Mở app báo chưa có khóa thiết lập:</b> ô SETUP_KEY bị bỏ trống hoặc ngắn hơn 12 ký tự. Vào tên server → <b>Settings</b> → <b>Variables and Secrets</b>, thêm mục loại Secret tên <code>SETUP_KEY</code> rồi dán khóa.</li></ul></details>
+<details class="more" id="dung-bang-may-tinh"><summary>Cách khác: dựng từ máy tính</summary>
+<p>Cần Node.js, Git và một tài khoản Cloudflare, không cần tài khoản GitHub:</p>
+<pre>git clone https://github.com/levantu019/parentcontrol
+cd parentcontrol
+npm install
+npx wrangler login                  # đăng nhập Cloudflare trên trình duyệt
+npm run deploy                      # hiện ra địa chỉ server
+npx wrangler secret put SETUP_KEY   # dán khóa ở bước 2</pre>
+<p>Có bản mới thì chạy <code>git pull</code>, <code>npm install</code> rồi <code>npm run deploy</code>. Khóa và dữ liệu giữ nguyên.</p>
+</details>
+<div class="warn"><p><b>Không gửi khóa thiết lập cho ai.</b> Ai có khóa này lập được gia đình trên server của bạn, và người quản lý nào có nó cũng nhận được quyền quản lý chính. Ngày thường không cần tới nó. Muốn cho nhà khác dùng chung thì tạo khóa dùng một lần trong ⚙ Cài đặt.</p></div>
+</section>
+
+<section>
+<h2 id="may-quan-ly">3. Máy quản lý đầu tiên (iPhone, iPad)</h2>
+<div class="step"><div>
+<h3>Bước 1. Thêm vào Màn hình chính</h3>
+<p>Mở địa chỉ server bằng <b>Safari</b>.</p><ol class="marks">
+  <li>Bấm nút <b>Chia sẻ</b>. Ở một số bản iOS, nút này nằm trong menu ⋯.</li>
+  <li>Kéo xuống, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li>
+</ol>
+<p>Đóng Safari và mở ParentControl <b>từ biểu tượng vừa thêm</b>.</p>
+<div class="warn"><p>Đừng thiết lập ngay trong Safari: dữ liệu trong Safari không chuyển sang ứng dụng, và Safari không nhận được thông báo.</p></div>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Bảng Chia sẻ của Safari với mục Thêm vào MH chính"><img src="img/ve-iphone.webp" alt="Bảng Chia sẻ của Safari với mục Thêm vào MH chính" width="390" height="560" loading="lazy"></button><figcaption>Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div><div class="step"><div>
+<h3>Bước 2. Tạo gia đình</h3><ol class="marks">
+  <li>Nhập <b>khóa thiết lập</b>, hoặc khóa dùng một lần nếu dùng chung server.</li>
+  <li>Nhập tên của bạn, ví dụ Bố, Mẹ. Con sẽ thấy tên này.</li>
+  <li>Bấm <b>Tạo gia đình</b>.</li>
+</ol>
+<p>Máy này trở thành <b>quản lý chính</b> 👑: thêm, xóa thiết bị và chỉnh server được.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Màn hình Tạo gia đình mới"><img src="img/tao-gia-dinh.webp" alt="Màn hình Tạo gia đình mới" width="390" height="560" loading="lazy"></button></figure></div><div class="step"><div>
+<h3 id="kich-hoat">Bước 3. Kích hoạt</h3>
+<p>Server mới dựng cần một <b>mã kích hoạt</b> do người chia sẻ ứng dụng cho bạn cấp. Mã miễn phí. Chưa có mã thì chưa ghép được máy con.</p><ol class="marks">
+  <li>Bấm <b>📋 Chép</b> mã yêu cầu rồi gửi cho người đó, ví dụ qua Zalo.</li>
+  <li>Dán mã kích hoạt họ gửi lại vào đây. Dán cả tin nhắn cũng được.</li>
+  <li>Bấm <b>Kích hoạt</b>.</li>
+</ol>
+<p>Mã chỉ dùng cho gia đình bạn trên server này, và có thể có thời hạn. Ứng dụng nhắc trước khi hết hạn. Không thấy khung này nghĩa là server đã có giấy phép, sang bước 4.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Khung Mã kích hoạt ở đầu trang chính"><img src="img/kich-hoat.webp" alt="Khung Mã kích hoạt ở đầu trang chính" width="390" height="660" loading="lazy"></button><figcaption>Mã thật khác với mã trong hình</figcaption></figure></div><div class="step"><div>
+<h3>Bước 4. Bật thông báo</h3>
+<p>Trên trang chính có khung <b>Thông báo trên máy này</b>. Bật xong, khung này chuyển vào <b>⚙ Cài đặt</b>.</p><ol class="marks">
+  <li>Bấm <b>Bật thông báo</b>, chọn <b>Cho phép</b> khi iPhone hỏi. Sau đó bấm <b>Gửi thử</b> để kiểm tra.</li>
+  <li>Chọn loại tin nào được nổi lên. Có thể để sau.</li>
+</ol>
+<p>Mỗi máy quản lý phải tự bật. Bỏ qua bước này thì bạn chỉ thấy tin khi đang mở ứng dụng, kể cả tin cầu cứu.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Khung Thông báo trên máy này"><img src="img/bat-thong-bao.webp" alt="Khung Thông báo trên máy này" width="390" height="420" loading="lazy"></button></figure></div><div class="step"><div>
+<h3>Bước 5. Tạo mã khôi phục</h3>
+<p>Mất chiếc máy duy nhất mà không có mã này thì phải lập lại gia đình từ đầu. Mở <b>⚙ Cài đặt</b>, kéo tới <b>🔑 Khóa và khôi phục</b>.</p><ol class="marks">
+  <li>Bấm <b>Tạo mã khôi phục</b>.</li>
+  <li>Chép mã ra giấy hoặc trình quản lý mật khẩu. Mã chỉ hiện một lần.</li>
+</ol>
+<p>Đừng cất mã trên chính chiếc máy này.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Mục Khóa và khôi phục trong Cài đặt"><img src="img/ma-khoi-phuc.webp" alt="Mục Khóa và khôi phục trong Cài đặt" width="390" height="760" loading="lazy"></button><figcaption>Mã thật khác với mã trong hình</figcaption></figure></div>
+</section>
+
+<section>
+<h2 id="nguoi-thu-hai">4. Thêm người quản lý khác</h2>
+<p>Nên có ít nhất hai máy quản lý, để một máy hỏng thì vẫn còn máy kia.</p><div class="step"><div>
+<h3>Trên máy quản lý chính</h3><ol class="marks">
+  <li>Nút này dành cho điện thoại của con, xem <a href="#may-con">mục 5</a>.</li>
+  <li>Mở <b>⚙ Cài đặt</b> → <b>Ghép thiết bị mới</b>, bấm <b>Tạo mã cho người quản lý khác</b>.</li>
+  <li>Đọc mã này cho người kia. Mã dùng một lần, hết hạn sau 5 phút, bị hủy nếu nhập sai 5 lần.</li>
+</ol>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Mã ghép cặp trong mục Ghép thiết bị mới"><img src="img/ma-ghep.webp" alt="Mã ghép cặp trong mục Ghép thiết bị mới" width="390" height="620" loading="lazy"></button></figure></div><div class="step"><div>
+<h3>Trên máy của người kia</h3><p>Thêm ParentControl vào Màn hình chính như bước 1 ở mục 3, mở từ biểu tượng, rồi kéo xuống khung <b>Tham gia bằng mã</b>.</p><ol class="marks">
+  <li>Nhập mã.</li>
+  <li>Nhập tên, ví dụ Mẹ.</li>
+  <li>Bấm <b>Tham gia</b>, rồi bật thông báo cho máy này.</li>
+</ol>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Khung Tham gia bằng mã"><img src="img/tham-gia.webp" alt="Khung Tham gia bằng mã" width="390" height="520" loading="lazy"></button></figure></div>
+</section>
+
+<section>
+<h2 id="may-con">5. Điện thoại của con (Android)</h2>
+<div class="step"><div>
+<h3>Bước 1. Tải và cài hai ứng dụng</h3>
+<p>Hai ứng dụng nằm ngay trên server của bạn, ở địa chỉ:</p>
+<p><code class="address origin" data-path="/tai">https://ten-server-cua-ban.workers.dev/tai</code></p>
+<p>Đỡ phải gõ: trên iPhone vào <b>⚙ Cài đặt</b> → <b>Ghép thiết bị mới</b> → <b>📲 Mở trang tải app cho máy con</b>.</p><ol class="marks">
+  <li>Dùng camera trên điện thoại của con quét mã, mở bằng <b>Chrome</b>.</li>
+  <li>Quét không được thì gõ địa chỉ, hoặc gửi qua tin nhắn.</li>
+</ol>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Trang tải app mở trên iPhone, có mã QR"><img src="img/tai-app.webp" alt="Trang tải app mở trên iPhone, có mã QR" width="390" height="700" loading="lazy"></button></figure></div><div class="step"><div>
+<p>Trên điện thoại của con, cài <b>ParentControl trước</b>, rồi tới <b>Góc gia đình</b>:</p><ol class="marks">
+  <li>Bấm <b>⬇ Tải</b>. Chrome hỏi về tệp cài đặt thì chọn <b>Vẫn tải xuống</b>, tải xong bấm <b>Mở</b>.</li>
+  <li>Android hỏi về nguồn không xác định: bấm <b>Cài đặt</b>, bật <b>Cho phép từ nguồn này</b> cho Chrome, quay lại.</li>
+  <li>Bấm <b>Cài đặt</b>. Play Protect hỏi quét thì cứ để quét.</li>
+</ol>
+<p>Cài xong cả hai thì tắt quyền vừa cho Chrome: Cài đặt → tìm “ứng dụng không xác định” → Chrome.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Ba bước cài app tải từ Chrome trên máy con"><img src="img/ve-cai-apk.webp" alt="Ba bước cài app tải từ Chrome trên máy con" width="390" height="520" loading="lazy"></button><figcaption>Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div>
+<details class="more" id="may-tinh"><summary>Bị chặn khi cài? Cài bằng cáp từ máy tính</summary>
+<p>Ở một số nước, Play Protect chặn hẳn ứng dụng tải bằng trình duyệt nếu ứng dụng cần quyền Trợ năng, và không có nút cài tiếp. Không nên tắt Play Protect vì nó còn bảo vệ máy của con khỏi ứng dụng độc hại. Cài qua cáp thường không bị chặn như vậy:</p>
+<ol><li>Trên máy tính, tải <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noreferrer">Platform-Tools</a> của Google, và tải hai tệp APK từ trang <code>/tai</code>.</li><li>Trên điện thoại, mở Cài đặt → Giới thiệu, chạm 7 lần vào số bản dựng, rồi bật <b>Gỡ lỗi USB</b> trong Tùy chọn nhà phát triển. Xiaomi cần bật thêm “Cài đặt qua USB”.</li><li>Cắm cáp, chấp nhận máy tính trên điện thoại, rồi chạy:</li></ol>
+<pre>adb install -r parentcontrol.apk
+adb install -r goc-gia-dinh.apk</pre>
+<p>Cài xong hãy <b>tắt Gỡ lỗi USB</b>. Để bật thì người cầm máy tính lạ có thể can thiệp vào điện thoại.</p>
+<p>Google cho biết từ năm 2027 sẽ dần yêu cầu mọi người làm ứng dụng Android phải xác minh. Khi quy định tới nước bạn, máy có thể bắt làm thêm một bước xác nhận và chờ một ngày trước khi cài ứng dụng ngoài cửa hàng. Cài qua cáp thì không phải chờ.</p>
+</details><div class="step"><div>
+<h3>Bước 2. Ghép vào gia đình</h3>
+<p>Trên máy quản lý, vào <b>⚙ Cài đặt</b> → <b>Tạo mã cho máy cần quản lý</b>. Trên điện thoại của con, mở ParentControl, đọc phần giới thiệu, rồi điền:</p><ol class="marks">
+  <li>Địa chỉ server: <code class="origin">https://ten-server-cua-ban.workers.dev</code></li>
+  <li>Mã vừa tạo. Nhập trong 5 phút.</li>
+  <li>Tên của con, ví dụ Bé Bin.</li>
+  <li>Bấm <b>Tham gia</b>.</li>
+</ol>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Màn hình tham gia gia đình trong ứng dụng ParentControl trên máy con"><img src="img/ve-ghep-con.webp" alt="Màn hình tham gia gia đình trong ứng dụng ParentControl trên máy con" width="390" height="560" loading="lazy"></button><figcaption>Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div><div class="step"><div>
+<h3>Bước 3. Bật các quyền</h3>
+<p>Ghép xong, ứng dụng hiện danh sách <b>Quyền cần bật</b>. Bấm từng dòng từ trên xuống, bật xong thì quay lại. Dòng nào xong sẽ có dấu ✓. Không thích chức năng nào thì có thể bỏ qua quyền của nó, máy quản lý sẽ cho biết đang thiếu quyền gì.</p>
+<p>Bảng bên dưới giải thích từng dòng theo đúng số trên hình.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Danh sách 13 quyền cần bật trên máy con"><img src="img/ve-quyen.webp" alt="Danh sách 13 quyền cần bật trên máy con" width="390" height="1130" loading="lazy"></button><figcaption>Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div><div class="scroll"><table>
+<thead><tr><th scope="col">Quyền</th><th scope="col">Dùng để làm gì</th><th scope="col">Cách bật</th></tr></thead>
+<tbody>
+<tr><td>1. Hiện thông báo</td><td>Báo cho con biết máy đang được quản lý</td><td>Chọn <b>Cho phép</b>.</td></tr>
+<tr><td>2. Xem thời gian dùng ứng dụng</td><td>Thống kê, giới hạn giờ</td><td>Chọn ParentControl trong danh sách, bật công tắc.</td></tr>
+<tr><td>3. Khóa màn hình từ xa</td><td>Nút Khóa máy, chặn việc gỡ ứng dụng</td><td>Bấm <b>Kích hoạt</b>.</td></tr>
+<tr><td>4. Chặn ứng dụng, xem và điều khiển màn hình</td><td>Hầu hết chức năng cần quyền này</td><td>Trong Trợ năng, chọn ParentControl, bật, bấm <b>Cho phép</b>.</td></tr>
+<tr><td>5. Gửi vị trí</td><td>Xem vị trí, SOS, chống trộm</td><td>Android hỏi hai lần: lần đầu chọn <b>Khi dùng ứng dụng</b>, lần sau chọn <b>Luôn cho phép</b>.</td></tr>
+<tr><td>6. Giữ kết nối khi máy nghỉ</td><td>Lệnh tới được khi máy tắt màn hình</td><td>Chọn <b>Cho phép</b>.</td></tr>
+<tr><td>7. Camera</td><td>Chụp bài làm, xem camera từ xa</td><td>Chọn <b>Khi dùng ứng dụng</b>.</td></tr>
+<tr><td>8. Micro</td><td>Gọi nói chuyện, quay bài làm, luyện đọc</td><td>Chọn <b>Khi dùng ứng dụng</b>.</td></tr>
+<tr><td>9. Mở bài học từ nền</td><td>Tự hiện bài học. Chỉ có trên Xiaomi</td><td>Bật “Hiển thị cửa sổ pop-up khi chạy trong nền”.</td></tr>
+<tr><td>10. Báo khi nhập sai mã khóa</td><td>Chống trộm. Chỉ hiện khi cần</td><td>Bấm <b>Kích hoạt</b> lần nữa. Ứng dụng chỉ biết số lần nhập sai, không biết mã.</td></tr>
+<tr><td>11. Lọc trang web</td><td>Lọc web, chặn trang</td><td>Android hỏi về kết nối VPN, chọn <b>OK</b>. Máy hiện hình chìa khóa khi đang lọc.</td></tr>
+<tr><td>12. Cho biết tên video đang phát</td><td>Lịch sử web</td><td>Bật cho ParentControl. Ứng dụng không đọc nội dung thông báo.</td></tr>
+<tr><td>13. Tìm máy khi mất mạng</td><td>Tìm máy qua Google Find Hub</td><td>Bật cho phép xác định vị trí, chọn “Có mạng ở mọi nơi”.</td></tr>
+</tbody></table></div><h3>Ba quyền hay làm sai</h3><div class="row"><figure><button type="button" aria-label="Phóng to hình: Bật ParentControl trong Trợ năng"><img src="img/ve-tro-nang.webp" alt="Bật ParentControl trong Trợ năng" width="390" height="540" loading="lazy"></button><figcaption><b>Trợ năng (dòng 4).</b> Chọn ParentControl, bật công tắc, bấm Cho phép. Xiaomi bắt đợi vài giây rồi mới bấm được. Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure>
+<figure><button type="button" aria-label="Phóng to hình: Kích hoạt quyền quản trị thiết bị"><img src="img/ve-quan-tri.webp" alt="Kích hoạt quyền quản trị thiết bị" width="390" height="520" loading="lazy"></button><figcaption><b>Khóa màn hình (dòng 3).</b> Kéo xuống cuối trang để thấy nút Kích hoạt. Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure>
+<figure><button type="button" aria-label="Phóng to hình: Chọn Luôn cho phép vị trí"><img src="img/ve-vi-tri.webp" alt="Chọn Luôn cho phép vị trí" width="390" height="500" loading="lazy"></button><figcaption><b>Vị trí (dòng 5).</b> Phải là “Luôn cho phép”, nếu không thì tắt màn hình là mất vị trí. Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div><div class="step"><div>
+<h3>Nếu Android báo “Cài đặt bị hạn chế”</h3>
+<p>Android chặn như vậy với ứng dụng không cài từ cửa hàng. Bấm <b>Mở thông tin ứng dụng</b> ở cuối danh sách quyền.</p><ol class="marks">
+  <li>Bấm <b>⋮</b> ở góc trên.</li>
+  <li>Chọn <b>Cho phép cài đặt bị hạn chế</b>, nhập mã khóa máy.</li>
+</ol><p>Quay lại ParentControl rồi bật quyền lại. Chưa thấy ⋮ có mục này thì hãy thử bật quyền một lần cho Android báo chặn đã, mục đó mới hiện ra.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Menu Cho phép cài đặt bị hạn chế"><img src="img/ve-han-che.webp" alt="Menu Cho phép cài đặt bị hạn chế" width="390" height="460" loading="lazy"></button><figcaption>Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div><div class="step"><div>
+<h3>Bước 4. Riêng máy Xiaomi, Redmi, POCO</h3>
+<p>Các máy này hay tự tắt ứng dụng chạy nền. Giữ ngón tay lên biểu tượng ParentControl, chọn <b>Thông tin ứng dụng</b>:</p><ol class="marks">
+  <li>Bật <b>Tự khởi chạy</b>.</li>
+  <li>Trình tiết kiệm pin: chọn <b>Không hạn chế</b>.</li>
+  <li>Quyền khác → <b>Hiển thị cửa sổ pop-up khi chạy trong nền</b>: chọn Luôn cho phép.</li>
+</ol>
+<p>Sau đó mở màn hình đa nhiệm, giữ ngón tay lên ParentControl và bấm hình ổ khóa để máy không dọn mất. Làm tương tự với Góc gia đình.</p>
+<p>Oppo, Vivo, Samsung cũng có mục tương tự, thường nằm trong Cài đặt → Pin.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Tự khởi chạy và tiết kiệm pin trên Xiaomi"><img src="img/ve-xiaomi.webp" alt="Tự khởi chạy và tiết kiệm pin trên Xiaomi" width="390" height="470" loading="lazy"></button><figcaption>Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div><div class="step"><div>
+<h3>Bước 5. Góc gia đình và nút SOS</h3>
+<ul><li><b>Góc gia đình</b> là nơi con xem việc cần làm, bài tập và trò chuyện. Trong trang Việc có nút đưa ô nhỏ ra màn hình chính, hiện sẵn ba số: việc, bài tập và tin chưa đọc.</li><li><b>SOS</b> là biểu tượng riêng. Kéo nó ra màn hình chính, chỗ con dễ bấm. Dặn con: bấm nút đỏ, nút chớp 3 giây rồi mới gửi, chạm lần nữa để hủy.</li></ul>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Ứng dụng Góc gia đình trên máy con"><img src="img/con-viec.webp" alt="Ứng dụng Góc gia đình trên máy con" width="390" height="844" loading="lazy"></button><figcaption>Góc gia đình: việc, bài tập, trò chuyện</figcaption></figure></div>
+</section>
+
+<section>
+<h2 id="kiem-tra">6. Kiểm tra lại</h2>
+<div class="step"><div>
+<p>Trên máy con phải thấy:</p><ol class="marks">
+  <li>Thông báo <b>“Máy này được … quản lý”</b>, bên dưới ghi <b>Đã kết nối với server</b>.</li>
+  <li>Dòng <b>✓ Đã bật đủ</b>, hoặc chỉ còn những quyền bạn cố ý bỏ.</li>
+</ol>
+<p>Trên máy quản lý, thử lần lượt:</p>
+<ol><li>Trang chính hiện tên con, pin và mạng.</li><li><b>Khóa máy</b>: màn hình của con tắt ngay.</li><li><b>Màn hình</b>: thấy màn hình của con, và máy con hiện chấm đỏ.</li><li><b>Vị trí</b> → Hỏi vị trí mới: hiện đúng chỗ.</li><li><b>Tạm khóa</b> 15 phút, con mở thử một ứng dụng, rồi bấm <b>Mở lại</b>.</li><li>Trên máy con bấm thử <b>SOS</b>: các máy quản lý nhận được báo, kể cả khi đang tắt màn hình.</li></ol>
+<p>Cuối cùng, tắt máy con rồi bật lại và mở khóa. Sau khoảng một phút, máy phải tự kết nối lại.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Máy con sau khi cài xong"><img src="img/ve-xong.webp" alt="Máy con sau khi cài xong" width="390" height="430" loading="lazy"></button><figcaption>Hình vẽ lại, máy bạn có thể khác đôi chút.</figcaption></figure></div>
+</section>
+
+<section>
+<h2 id="sau-nay">7. Cập nhật, đổi máy, gỡ bỏ</h2>
+<div class="step"><div>
+<h3 id="cap-nhat-server">Cập nhật server riêng</h3>
+<p>Mở <b>⚙ Cài đặt</b> → <b>Server và dung lượng</b> → <b>🗄 Mở</b>, xem khung <b>⬆️ Phiên bản server</b>.</p><ol class="marks">
+  <li>Bản đang chạy, và có bản mới hay chưa.</li>
+  <li>Bấm để cập nhật, thường mất vài phút. Dữ liệu và khóa giữ nguyên.</li>
+</ol>
+<p>Lần đầu cần nối với Cloudflare, chỉ làm một lần:</p>
+<ol><li>Vào <a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">dash.cloudflare.com</a> → <b>Workers &amp; Pages</b> → tên server → <b>Settings</b> → <b>Builds</b> → <b>Deploy Hooks</b>.</li><li>Đặt tên, ví dụ <code>cap-nhat</code>, chọn nhánh <b>main</b>, bấm <b>Create</b> rồi chép địa chỉ vừa hiện.</li><li>Trong ứng dụng, mở <b>Nối với Cloudflare để cập nhật từ đây</b>, dán địa chỉ, bấm <b>Lưu</b>.</li></ol>
+<p>Địa chỉ này là bí mật: ai có nó cũng bắt server dựng lại được. Lộ thì xóa nó trong Cloudflare rồi tạo cái mới.</p>
+<p>Mỗi lần bạn bấm cập nhật, server lấy mã mới nhất từ <a href="https://github.com/levantu019/parentcontrol" target="_blank" rel="noreferrer">kho gốc</a>. Bạn không bấm thì server giữ nguyên bản đang chạy.</p>
+</div>
+<figure><button type="button" aria-label="Phóng to hình: Khung Phiên bản server"><img src="img/cap-nhat-server.webp" alt="Khung Phiên bản server" width="390" height="480" loading="lazy"></button></figure></div>
+<h3>Cập nhật các máy</h3>
+<ul><li><b>Máy quản lý:</b> đóng hẳn rồi mở lại ứng dụng là có bản mới.</li><li><b>Máy con:</b> sau khi cập nhật server, mở trang <code>/tai</code> trên máy con, tải và cài đè lên bản cũ. <b>Đừng gỡ bản cũ</b>, gỡ thì phải ghép và bật quyền lại từ đầu. Cài xong, mở ParentControl một lần để xem có quyền nào cần bật lại không.</li></ul>
+<h3>Mất hoặc đổi máy quản lý chính</h3>
+<ul><li><b>Còn một máy quản lý khác:</b> trên máy đó vào ⚙ Cài đặt → <b>👑 Nhận quyền quản lý chính</b>, nhập mã khôi phục. Sau đó xóa máy bị mất khỏi danh sách.</li><li><b>Không còn máy nào:</b> trên máy mới, chọn <b>Tham gia bằng mã</b> và nhập mã khôi phục. Máy con vẫn giữ nguyên, không phải ghép lại.</li></ul>
+<h3>Gỡ khỏi máy của con</h3>
+<ol><li>Trên máy quản lý, tắt <b>Chống trộm</b> cho máy đó trước.</li><li>Vào ⚙ Cài đặt, bấm <b>Xóa</b> ở tên máy. Luật và lịch sử của máy đó bị xóa theo.</li><li>Trên máy con, mở Cài đặt → Bảo mật → Ứng dụng quản trị thiết bị, tắt ParentControl, rồi gỡ hai ứng dụng như bình thường.</li></ol>
+</section>
+
+<section>
+<h2 id="truc-trac">8. Gặp trục trặc</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Hiện tượng</th><th scope="col">Cách xử lý</th></tr></thead>
+<tbody>
+<tr><td>Không tải được, hoặc tải xong không cài được</td><td>Mở trang tải bằng Chrome, không mở trong Zalo hay Messenger. Xem “Bị chặn khi cài?” ở <a href="#may-con">mục 5</a>.</td></tr>
+<tr><td>Cập nhật server bấm rồi mà vẫn bản cũ</td><td>Chờ khoảng 10 phút, đóng hẳn ứng dụng rồi mở lại. Vẫn cũ thì xem lịch sử dựng trong Cloudflare: tên server → Deployments → View build history.</td></tr>
+<tr><td>Nhập mã báo sai hoặc hết hạn</td><td>Mã chỉ sống 5 phút và dùng một lần. Tạo mã mới. Kiểm tra bấm đúng nút: mã cho máy con khác mã cho người quản lý.</td></tr>
+<tr><td>Máy con không tìm thấy server</td><td>Địa chỉ phải bắt đầu bằng <code>https://</code> và không có dấu cách. Thử mở địa chỉ đó bằng Chrome trên máy con.</td></tr>
+<tr><td>Máy con hay mất kết nối</td><td>Bật lại “Giữ kết nối khi máy nghỉ”, làm bước 4 cho máy Xiaomi. Trên máy quản lý bấm <b>🔄 Gọi máy kết nối lại</b>.</td></tr>
+<tr><td>Chặn ứng dụng không có tác dụng</td><td>Quyền Trợ năng bị tắt, hay gặp sau khi cập nhật. Trang chính sẽ ghi quyền nào đang tắt.</td></tr>
+<tr><td>Không bật được Trợ năng</td><td>Xem phần “Cài đặt bị hạn chế” ở trên.</td></tr>
+<tr><td>iPhone không nhận thông báo</td><td>Phải mở từ biểu tượng trên Màn hình chính, không phải từ Safari. Vào Cài đặt iPhone → Thông báo → ParentControl, bật Cho phép thông báo. Kiểm tra cả chế độ Tập trung.</td></tr>
+<tr><td>Lọc web báo “Chưa chạy”</td><td>Trên máy con, bấm dòng “Lọc trang web” và chọn OK. Android chỉ cho một VPN chạy cùng lúc, nên phải tắt ứng dụng VPN khác.</td></tr>
+<tr><td>App trên máy con báo server chưa kích hoạt</td><td>Trên máy quản lý chính, làm <a href="#kich-hoat">bước kích hoạt</a> rồi ghép lại. Nếu báo server là bản cũ thì <a href="#cap-nhat-server">cập nhật server</a> trước.</td></tr>
+<tr><td>Báo “Mã này cấp cho nhà khác”</td><td>Mỗi server và mỗi gia đình có mã yêu cầu riêng. Lập lại gia đình, hoặc đổi địa chỉ server, thì mã yêu cầu cũng đổi. Gửi mã đang hiện trên máy bạn để xin mã đúng.</td></tr>
+<tr><td>Cập nhật server bị dừng vì chữ ký</td><td>Server chỉ nhận bản do tác giả ký. Bản tải về bị sửa hoặc thiếu tệp thì server giữ nguyên bản đang chạy. Thử cập nhật lại sau, vẫn bị thì báo cho người chia sẻ ứng dụng.</td></tr>
+<tr><td>Không cài đè được bản mới</td><td>Tệp mới phải cùng nguồn với bản cũ. Hãy tải từ trang <code>/tai</code> của server nhà bạn. Đừng vội gỡ bản cũ.</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<dialog id="zoom" aria-label="Hình phóng to"><img alt=""><button type="button">Đóng</button></dialog>
+</body>
+</html>

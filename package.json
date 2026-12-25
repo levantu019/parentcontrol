@@ -1,0 +1,19 @@
+{
+  "name": "parentcontrol",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server ParentControl cho một gia đình, chạy trên gói miễn phí của Cloudflare.",
+  "scripts": {
+    "deploy": "node cap-nhat.mjs && wrangler deploy"
+  },
+  "dependencies": {
+    "wrangler": "4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_KEY": {
+        "description": "**Khóa thiết lập** do bạn tự đặt, ít nhất 12 ký tự. Lấy bằng nút 🎲 *Tạo khóa* ở bước 2 của hướng dẫn, cất lại cẩn thận: lúc tạo gia đình sẽ phải nhập."
+      }
+    }
+  }
+}

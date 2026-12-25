@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Tải app cho máy con · ParentControl</title>
+  <link rel="icon" href="/icon-180.png">
+  <link rel="stylesheet" href="../help/help.css">
+  <script type="module" src="tai.js"></script>
+</head>
+<body>
+<header class="bar"><a href="../">‹ Về app</a><a href="../help/cai-dat.html#may-con">Hướng dẫn cài đặt</a></header>
+<main class="narrow">
+<h1>Tải app cho máy con</h1>
+<p class="lead" id="lead">Mở trang này trên điện thoại Android của con, Android 11 trở lên.</p>
+<section id="other" hidden>
+  <p>Dùng camera trên điện thoại của con quét mã này:</p>
+  <div id="qr"></div>
+  <p>Hoặc mở Chrome trên máy con và gõ địa chỉ:</p>
+  <p><code class="address" id="here"></code></p>
+  <div class="buttons"><button type="button" id="copyHere">Chép địa chỉ</button><button type="button" id="shareHere" hidden>Gửi cho máy con</button></div>
+  <p id="said" role="status"></p>
+</section>
+<section id="files">
+  <h2>Cài theo thứ tự này</h2>
+  <ol class="downloads">
+    <li><b>ParentControl</b><span id="aboutChild">App chính, chạy nền</span><a class="get" id="getChild" href="parentcontrol.apk" download>⬇ Tải ParentControl</a></li>
+    <li><b>Góc gia đình</b><span id="aboutFamily">Việc cần làm, bài tập, trò chuyện</span><a class="get" id="getFamily" href="goc-gia-dinh.apk" download>⬇ Tải Góc gia đình</a></li>
+  </ol>
+  <h3>Sau khi bấm tải</h3>
+  <ol>
+    <li>Chrome có thể hỏi về tệp cài đặt: chọn <b>Vẫn tải xuống</b>. Tải xong, bấm <b>Mở</b>.</li>
+    <li>Android hỏi về nguồn không xác định: bấm <b>Cài đặt</b>, bật <b>Cho phép từ nguồn này</b> cho Chrome, rồi quay lại.</li>
+    <li>Bấm <b>Cài đặt</b>. Play Protect hỏi quét thì cứ để quét.</li>
+    <li>Cài xong cả hai app thì tắt quyền vừa cho Chrome.</li>
+  </ol>
+  <h3>Điền khi ghép máy</h3>
+  <p>Mở ParentControl, ô địa chỉ server điền:</p>
+  <p><code class="address origin"></code></p>
+  <div class="buttons"><button type="button" id="copyServer">Chép địa chỉ server</button></div>
+  <p>Mã ghép lấy trên máy quản lý: <b>⚙ Cài đặt → Tạo mã cho máy cần quản lý</b>.</p>
+  <div class="note"><p><b>Đã cài rồi, chỉ cập nhật?</b> Tải và cài đè lên bản cũ. Đừng gỡ bản cũ, gỡ thì phải ghép và bật quyền lại từ đầu.</p></div>
+  <details class="more"><summary>Bị chặn, hoặc muốn kiểm tra tệp</summary>
+    <p><b>Play Protect chặn hẳn, không có nút cài tiếp:</b> ở một số nước, Google chặn app tải ngoài cửa hàng nếu app cần quyền Trợ năng. Đừng tắt Play Protect; hãy <a href="../help/cai-dat.html#may-tinh">cài bằng cáp từ máy tính</a>.</p>
+    <p><b>Kiểm tra tệp (SHA-256):</b></p>
+    <p>ParentControl<br><code id="sumChild"></code></p>
+    <p>Góc gia đình<br><code id="sumFamily"></code></p>
+  </details>
+</section>
+</main>
+</body>
+</html>

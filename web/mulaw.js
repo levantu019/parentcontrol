@@ -1,0 +1,2 @@
+/*! ParentControl © 2026 levantu019. Giữ mọi quyền, xem LICENSE. */
+const r=132,e=32635;export function encode(n){const t=n<0?128:0,o=Math.min(Math.abs(n),32635)+132,c=24-Math.clz32(o);return~(t|c<<4|o>>c+3&15)&255}export function decode(n){const t=~n&255,o=(((t&15)<<3)+132<<(t>>4&7))-132;return t&128?-o:o}export const pack=n=>Uint8Array.from(n,t=>encode(Math.round(Math.max(-1,Math.min(1,t))*32767))),unpack=n=>Float32Array.from(n,t=>decode(t)/32768);

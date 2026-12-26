@@ -22,6 +22,8 @@
     <li><a href="#nguoi-thu-hai">Thêm người quản lý khác</a></li>
     <li><a href="#may-con">Điện thoại của con (Android)</a></li>
     <li><a href="#kiem-tra">Kiểm tra lại</a></li>
+    <li><a href="#tv">Kết nối TV Samsung (không bắt buộc)</a></li>
+    <li><a href="#mang">Đăng nhập modem để quản lý mạng nhà (không bắt buộc)</a></li>
     <li><a href="#sau-nay">Cập nhật, đổi máy, gỡ bỏ</a></li>
     <li><a href="#truc-trac">Gặp trục trặc</a></li>
   </ol>
@@ -265,7 +267,41 @@ adb install -r goc-gia-dinh.apk</pre>
 </section>
 
 <section>
-<h2 id="sau-nay">7. Cập nhật, đổi máy, gỡ bỏ</h2>
+<h2 id="tv">7. Kết nối TV Samsung (không bắt buộc)</h2>
+<p>Dành cho TV Samsung thông minh, đời khoảng 2018 trở đi. Không phải cài gì lên TV, làm một lần khoảng hai phút. Cần có người ngồi trước TV.</p>
+<ol><li>Bật TV. TV và máy của con nối <b>cùng một Wi-Fi</b>, không dùng Wi-Fi dành cho khách.</li>
+<li>Trên máy quản lý, bấm ô <b>TV</b> → <b>🔍 Tìm TV</b> → <b>Kết nối</b> ở đúng chiếc TV nhà bạn.</li>
+<li>TV hiện câu hỏi cho ParentControl kết nối. Dùng điều khiển của TV chọn <b>Cho phép</b>.</li>
+<li>Bấm <b>Nhắn lên TV</b> gửi thử một câu, rồi bấm <b>Giờ xem</b> để đặt luật.</li></ol>
+<p><b>Có gì không chạy?</b> Cuối trang TV, bấm <b>⚙️ Kết nối TV, kiểm tra</b> → <b>🩺 Kiểm tra kết nối</b>. Dòng ❌ ghi luôn cách sửa. Kiểm tra không làm gì hiện lên TV.</p>
+<ul><li><b>Lỡ chọn Từ chối:</b> trên TV vào Cài đặt → Chung → Trình quản lý thiết bị ngoài → Trình quản lý kết nối thiết bị → Danh sách thiết bị, cho phép ParentControl. Sau đó trong trang TV bấm <b>Xin phép</b>. Tên mục có thể khác chút tùy đời TV.</li>
+<li><b>Muốn bật TV từ xa:</b> tìm mục <b>Bật nguồn bằng di động</b> trong Cài đặt → Chung → Mạng → Cài đặt chuyên gia. TV không có mục này thì chỉ tắt được từ xa.</li>
+<li><b>Chỉ kết nối một lần:</b> những lần sau máy con tự nối lại, kể cả khi tắt bật TV, khởi động lại máy con, hoặc bộ phát cấp cho TV địa chỉ khác. Nếu lần nào TV cũng hỏi lại, vào Trình quản lý kết nối thiết bị trên TV, mục <b>Thông báo truy cập</b>, chọn <b>Chỉ lần đầu</b>.</li>
+<li><b>Đổi bộ phát Wi-Fi:</b> cho TV và máy con vào Wi-Fi mới rồi bật TV, máy con tự nhận ra trong khoảng 5 phút. Không được thì cuối trang TV bấm <b>⚙️ Kết nối TV, kiểm tra</b> → <b>Chọn TV khác</b>. Luật giờ xem vẫn giữ.</li>
+<li><b>Phải kết nối lại khi:</b> khôi phục cài đặt gốc của TV, xóa ParentControl khỏi danh sách thiết bị trên TV, hoặc gỡ rồi cài lại app trên máy con.</li>
+<li>Máy của con hiện thông báo khi bắt đầu trông TV, để con biết.</li></ul>
+</section>
+
+<section>
+<h2 id="mang">8. Đăng nhập modem để quản lý mạng nhà (không bắt buộc)</h2>
+<p>Dành cho modem Huawei của nhà mạng, các dòng HG8045, HG8145, HG8245. Không cài gì lên modem, làm một lần.</p>
+<ol><li>Xem nhãn dán dưới đáy modem, tìm <b>tên đăng nhập</b> và <b>mật khẩu</b> trang quản trị. Đây không phải mật khẩu Wi-Fi. Không có hoặc đã bị đổi thì hỏi tổng đài nhà mạng.</li>
+<li>Máy của con đang nối Wi-Fi ở nhà.</li>
+<li>Trên máy quản lý chính, bấm ô <b>Mạng nhà</b>, nhập hai thứ đó rồi bấm <b>Đăng nhập modem</b>.</li>
+<li>Danh sách thiết bị hiện ra: đặt tên cho từng máy để sau này dễ nhận.</li></ol>
+<ul><li><b>Báo sai mật khẩu:</b> app dừng ngay, không tự thử lại, vì modem khóa đăng nhập sau 3 lần sai. Xem lại nhãn rồi mới nhập lần nữa.</li>
+<li><b>Báo đang có người mở trang quản trị:</b> modem chỉ cho một người vào một lúc. Đóng trang modem trên trình duyệt, app tự thử lại.</li>
+<li><b>Đăng nhập được mà không chặn được:</b> tài khoản đó chỉ có quyền xem. Cần tài khoản quản trị của nhà mạng.</li>
+<li><b>Báo app chưa hiểu trang của modem:</b> modem đời khác thì cách trả lời khác. App đã nhớ tài khoản, không cần nhập lại. Mở <b>🔧 Chi tiết để sửa app</b> trong trang Mạng nhà, chụp lại gửi người làm app. Phần đó không có mật khẩu hay tên thiết bị.</li>
+<li><b>Báo tài khoản không được xem mật khẩu Wi-Fi:</b> phần thiết bị vẫn dùng bình thường. Muốn có mã QR và đổi mật khẩu Wi-Fi ngay trong app thì đăng nhập bằng tài khoản quản trị của modem.</li>
+<li><b>Mật khẩu modem ở đâu:</b> được mã hóa và chỉ nằm trong máy của con. Server chỉ chuyển qua, không lưu.</li>
+<li><b>Vừa thay hoặc đặt lại modem:</b> cuối trang Mạng nhà bấm <b>Thôi dùng modem này</b> rồi đăng nhập lại. Nhật ký thiết bị nối mạng bị xóa theo.</li>
+<li><b>Trước khi gỡ app hoặc đổi máy con:</b> bấm <b>Thôi dùng modem này</b> khi máy con còn ở nhà, để các thiết bị đang bị chặn có mạng lại. Lỡ quên thì vào trang của modem, xóa các mục tên ParentControl trong phần lọc MAC. Modem Viettel HG8045A5 không ghi tên từng mục: xóa mục có địa chỉ của thiết bị bạn đã chặn.</li>
+<li>Máy của con hiện thông báo khi bắt đầu giúp quản lý mạng, để con biết.</li></ul>
+</section>
+
+<section>
+<h2 id="sau-nay">9. Cập nhật, đổi máy, gỡ bỏ</h2>
 <div class="step"><div>
 <h3 id="cap-nhat-server">Cập nhật server riêng</h3>
 <p>Mở <b>⚙ Cài đặt</b> → <b>Server và dung lượng</b> → <b>🗄 Mở</b>, xem khung <b>⬆️ Phiên bản server</b>.</p><ol class="marks">
@@ -287,7 +323,7 @@ adb install -r goc-gia-dinh.apk</pre>
 </section>
 
 <section>
-<h2 id="truc-trac">8. Gặp trục trặc</h2>
+<h2 id="truc-trac">10. Gặp trục trặc</h2>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Hiện tượng</th><th scope="col">Cách xử lý</th></tr></thead>
 <tbody>
@@ -299,6 +335,7 @@ adb install -r goc-gia-dinh.apk</pre>
 <tr><td>Chặn ứng dụng không có tác dụng</td><td>Quyền Trợ năng bị tắt, hay gặp sau khi cập nhật. Trang chính sẽ ghi quyền nào đang tắt.</td></tr>
 <tr><td>Không bật được Trợ năng</td><td>Xem phần “Cài đặt bị hạn chế” ở trên.</td></tr>
 <tr><td>iPhone không nhận thông báo</td><td>Phải mở từ biểu tượng trên Màn hình chính, không phải từ Safari. Vào Cài đặt iPhone → Thông báo → ParentControl, bật Cho phép thông báo. Kiểm tra cả chế độ Tập trung.</td></tr>
+<tr><td>Không tìm thấy TV</td><td>Bật TV lên, vì TV tắt là biến mất khỏi mạng. Kiểm tra TV và máy con cùng một Wi-Fi. Bộ phát có mục “cách ly thiết bị” (AP isolation) thì phải tắt mục đó.</td></tr>
 <tr><td>Lọc web báo “Chưa chạy”</td><td>Trên máy con, bấm dòng “Lọc trang web” và chọn OK. Android chỉ cho một VPN chạy cùng lúc, nên phải tắt ứng dụng VPN khác.</td></tr>
 <tr><td>App trên máy con báo server chưa kích hoạt</td><td>Trên máy quản lý chính, làm <a href="#kich-hoat">bước kích hoạt</a> rồi ghép lại. Nếu báo server là bản cũ thì <a href="#cap-nhat-server">cập nhật server</a> trước.</td></tr>
 <tr><td>Báo “Mã này cấp cho nhà khác”</td><td>Mỗi server và mỗi gia đình có mã yêu cầu riêng. Lập lại gia đình, hoặc đổi địa chỉ server, thì mã yêu cầu cũng đổi. Gửi mã đang hiện trên máy bạn để xin mã đúng.</td></tr>

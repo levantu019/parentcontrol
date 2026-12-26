@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="shared/viewer/viewer.css" />
+<link rel="stylesheet" href="shared/viewer/answer.css" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,6 +20,12 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9.5v7M8.5 13h7M9.5 2.5h5"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.500" y="4.500" width="19" height="12.500" rx="2"/><path d="M8 20.500h8"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.500 9.500a14 14 0 0 1 19 0M5.800 13a9.300 9.300 0 0 1 12.400 0M9 16.300a4.600 4.600 0 0 1 6 0M12 19.800v.1"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14v2.500M14 20h2.500M17 14h3v3M20 20v.1M17 17v.1"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M7 6.300a7.500 7.500 0 1 0 10 0"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8.500" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 14.500c3 0 5.500 1.800 5.500 5"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7.500" y="2.500" width="9" height="19" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M10.500 13.500v.1M13.500 13.500v.1M10.500 17v.1M13.500 17v.1"/></symbol>
     <symbol id="i-screen" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3M10 10l2.5 5 1-2 2-1z"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.500 4.500-2.200 1.700a12 12 0 0 0 5.500 5.500l1.700-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.800 20 4 13.200 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></symbol>
@@ -44,6 +51,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.500l2.700 2.700L16 9.500"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z M13.500 7l3.500 3.500"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.6v.2" /></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.800 2.800 0 1 1 4 2.600c-.9.4-1.300 1-1.300 1.900M12 16.900v.1"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
     <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500M12 8v4.500l3 2"/></symbol>
@@ -52,7 +60,7 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10.500 11v5.500M13.500 11v5.500"/></symbol>
   </svg>
   <header class="top">
-    <div><h1>ParentControl</h1><div class="status" id="connection" role="status"></div></div>
+    <div><h1>ParentControl</h1><div class="status" id="connection" role="status"></div><button type="button" class="ai-chip" id="aiNow" hidden></button></div>
     <div class="device-tools">
       <button type="button" class="round" id="openChat" aria-label="Trò chuyện" hidden><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="count" id="chatUnread" hidden></span></button>
       <button type="button" class="round" id="openSettings" aria-label="Cài đặt" hidden><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -237,6 +245,234 @@
     <div class="status" id="ringStatus" role="status"></div>
   </dialog>
 
+  <dialog id="netDialog" class="full">
+    <header><h2>🌐 Mạng nhà</h2><button type="button" class="secondary small" id="netClose">Đóng</button></header>
+    <div class="status" id="netStatus" role="status"></div>
+    <div id="netSetup" hidden>
+      <section class="group">
+        <h3>Quản lý mạng qua modem của nhà</h3>
+        <p>Máy của <span data-child></span> đang ở cùng Wi-Fi sẽ hỏi modem giúp, nên bạn xem và đổi được cả khi đang dùng 4G, 5G. Làm được: xem các thiết bị đang nối, đặt tên, chặn, hẹn giờ mạng, mã QR và mật khẩu Wi-Fi.</p>
+        <form id="netLoginForm">
+          <label>Tên đăng nhập modem <input name="user" autocomplete="off" autocapitalize="none" maxlength="64" value="admin" required /></label>
+          <label>Mật khẩu modem <input name="password" type="password" autocomplete="off" maxlength="128" required /></label>
+          <p>Hai thứ này thường in trên nhãn dán dưới đáy modem, khác với mật khẩu Wi-Fi. Mật khẩu đi qua server của nhà bạn tới máy con rồi được mã hóa và chỉ giữ ở đó; server không lưu.</p>
+          <div class="status" id="netLoginStatus" role="status"></div>
+          <button>Đăng nhập modem</button>
+        </form>
+        <p id="netChiefOnly">Chỉ quản lý chính đăng nhập modem được.</p>
+      </section>
+      <p>Dùng được với modem Huawei của nhà mạng (các dòng HG8045, HG8145, HG8245). App không xem được ai đang vào trang nào.</p>
+    </div>
+    <div id="netMain" hidden>
+      <section class="group" id="netNow"></section>
+      <details class="group" id="netTrace" hidden><summary>🔧 Chi tiết để sửa app</summary><p>Các trang app đã hỏi modem và dạng của chúng. Không có mật khẩu hay tên thiết bị. Chụp phần này gửi người làm app.</p><div class="run-text"></div></details>
+      <div class="left low" id="netNoBar" hidden>Modem này không có chỗ chặn thiết bị mà app biết dùng. App vẫn xem được ai đang nối, nhưng chưa cắt mạng được.</div>
+      <div class="tiles" id="netTiles"></div>
+      <section class="group"><h3 id="netOnTitle"></h3><p>Chạm vào một thiết bị để đặt tên, chặn hoặc hẹn giờ mạng.</p><div id="netOn"></div></section>
+      <details class="group" id="netOffBox"><summary id="netOffTitle"></summary><div id="netOff"></div></details>
+      <label class="check"><input type="checkbox" id="netAlert" /> 🔔 Báo khi có thiết bị lạ vào mạng</label>
+      <button type="button" class="secondary" id="netForget">Thôi dùng modem này</button>
+    </div>
+  </dialog>
+
+  <dialog id="netLogDialog" class="full">
+    <header><h2>Nhật ký mạng</h2><button type="button" class="secondary small" id="netLogClose">Đóng</button></header>
+    <div class="status" id="netLogStatus" role="status"></div>
+    <div id="netLogMain" hidden>
+      <div class="net-days" id="netLogDays" role="radiogroup" aria-label="Chọn ngày"></div>
+      <section class="group" id="netLogOut"></section>
+      <section class="group" id="netLogGears"></section>
+      <p class="meta">App hỏi modem 15 phút một lần nên giờ có thể lệch chừng ấy. Đang nối không có nghĩa là đang dùng. Vạch chéo là lúc máy con không ở nhà hoặc tắt, nên có thể thiếu. Giữ 7 ngày rồi tự xóa.</p>
+    </div>
+  </dialog>
+
+  <dialog id="netGearDialog">
+    <form id="netGearForm">
+      <h2 id="netGearTitle"></h2>
+      <div class="meta" id="netGearInfo"></div>
+      <label>Đặt tên cho dễ nhớ <input name="name" maxlength="40" autocomplete="off" /></label>
+      <p id="netSelf">Đây là máy đang trông mạng giúp bạn. Chặn nó thì bạn không mở lại được nữa, nên app không cho chặn.</p>
+      <div id="netCut">
+        <section class="net-free" id="netFree"><b>🌙 Đang trong giờ nghỉ mạng. Cho dùng thêm:</b><div class="actions" id="netFreeButtons"></div></section>
+        <h3>⛔ Cắt Internet</h3>
+        <div class="net-choices">
+          <label><input type="radio" name="block" value="no" /><span>Không chặn</span></label>
+          <label id="netKeep"><input type="radio" name="block" value="keep" /><span id="netKeepText"></span></label>
+          <label><input type="radio" name="block" value="hour" /><span>1 giờ</span></label>
+          <label><input type="radio" name="block" value="morning" /><span>Tới 6 giờ sáng</span></label>
+          <label><input type="radio" name="block" value="always" /><span>Tới khi tôi mở</span></label>
+        </div>
+        <label class="check"><input type="checkbox" name="hours" /> 🌙 Hẹn giờ nghỉ mạng</label>
+        <div id="netHours">
+          <div class="times"><label>Từ <input name="start" type="time" /></label><label>Đến <input name="stop" type="time" /></label></div>
+          <div class="net-days" id="netDays" role="group" aria-label="Những ngày áp dụng"></div>
+        </div>
+        <p>Thiết bị vẫn nối Wi-Fi nhưng không ra được Internet. Điện thoại có 4G thì vẫn dùng được 4G.</p>
+      </div>
+      <div class="status" id="netGearStatus" role="status"></div>
+      <button>Lưu</button>
+      <button type="button" class="secondary" id="netGearClose">Đóng</button>
+    </form>
+  </dialog>
+
+  <dialog id="netWifiDialog">
+    <h2>📶 Vào Wi-Fi bằng mã QR</h2>
+    <p id="netWifiNote"></p>
+    <div id="netWifiBody"></div>
+    <button type="button" class="secondary" id="netWifiClose">Đóng</button>
+  </dialog>
+
+  <dialog id="netPassDialog">
+    <form id="netPassForm">
+      <h2>🔑 Đổi mật khẩu Wi-Fi</h2>
+      <div class="warning">Đổi xong, mọi thiết bị trong nhà rớt Wi-Fi và phải nhập mật khẩu mới: điện thoại, TV, camera và cả máy của <span data-child></span>. Chỉ nên đổi khi bạn đang ở nhà.</div>
+      <label id="netPassWhich">Mạng <select name="wifi"></select></label>
+      <label>Mật khẩu mới <input name="password" minlength="8" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" required /></label>
+      <button type="button" class="secondary small" id="netSuggest">🎲 Gợi ý mật khẩu mạnh</button>
+      <label class="check"><input type="checkbox" required /> Tôi đang ở nhà và sẽ nối lại các thiết bị</label>
+      <div class="status" id="netPassStatus" role="status"></div>
+      <button class="danger">Đổi mật khẩu</button>
+      <button type="button" class="secondary" id="netPassClose">Hủy</button>
+    </form>
+  </dialog>
+
+  <dialog id="tvDialog" class="full">
+    <header><h2>📺 TV</h2><button type="button" class="secondary small" id="tvClose">Đóng</button></header>
+    <div class="status" id="tvStatus" role="status"></div>
+    <div id="tvSetup" hidden>
+      <section class="group">
+        <h3>Quản lý TV Samsung trong nhà</h3>
+        <p>Không phải cài gì lên TV. Máy của <span data-child></span> ở cùng Wi-Fi sẽ trông TV giúp: báo khi TV bật, đếm giờ xem, hiện lời nhắn và tắt TV khi hết giờ.</p>
+        <p>Trước khi tìm: bật TV, và máy của <span data-child></span> đang nối cùng Wi-Fi với TV. Cần một người ngồi trước TV để bấm “Cho phép” một lần.</p>
+        <button type="button" id="tvFind">🔍 Tìm TV</button>
+        <div class="status" id="tvFindStatus" role="status"></div>
+        <div id="tvFound"></div>
+      </section>
+      <p>Máy con phải ở nhà thì mới trông được TV. App biết TV mở ứng dụng nào, không biết đang xem gì; không nghe và không nhìn được gì từ TV.</p>
+    </div>
+    <div id="tvMain" hidden>
+      <section class="group" id="tvNow"></section>
+      <section class="group" id="tvDenied" hidden>
+        <p>TV chưa cho phép điều khiển, nên chưa tắt được TV; hết giờ thì chỉ nhắc.</p>
+        <button type="button" id="tvAsk">🙋 Xin phép trên TV</button>
+      </section>
+      <div class="tiles" id="tvTiles"></div>
+      <section class="group"><h3>⏳ Giờ xem</h3><p id="tvRuleSum"></p></section>
+      <section class="group"><h3>📱 Ứng dụng trên TV, hôm nay</h3><div id="tvApps"></div></section>
+      <section class="group"><h3>📊 7 ngày qua</h3><p>Chạm vào một ngày để xem nhật ký của ngày đó.</p><div id="tvDays"></div>
+        <h3 id="tvLogTitle"></h3><div id="tvLog"></div></section>
+      <button type="button" class="secondary" id="tvLinkOpen" data-tv-action="link">⚙️ Kết nối TV, kiểm tra</button>
+    </div>
+  </dialog>
+
+  <dialog id="tvPickDialog">
+    <h2 id="tvPickTitle"></h2>
+    <p id="tvPickNote"></p>
+    <div class="tv-pick" id="tvPickList"></div>
+    <button type="button" class="secondary" id="tvPickClose">Hủy</button>
+  </dialog>
+
+  <dialog id="tvSayDialog">
+    <form id="tvSayForm">
+      <h2>💬 Nhắn lên TV</h2>
+      <p>Lời nhắn hiện kín màn hình, nên thứ đang xem bị ngắt trong lúc đó. Trên TV ghi rõ là lời nhắn từ người quản lý.</p>
+      <div class="tv-quick" id="tvQuick"></div>
+      <label>Lời nhắn <textarea name="text" rows="2" maxlength="200" required></textarea></label>
+      <label>Hiện trong</label>
+      <div class="segments tv-three" role="radiogroup" aria-label="Hiện trong bao lâu">
+        <label><input type="radio" name="seconds" value="10" /><span>10 giây</span></label>
+        <label><input type="radio" name="seconds" value="20" checked /><span>20 giây</span></label>
+        <label><input type="radio" name="seconds" value="60" /><span>1 phút</span></label>
+      </div>
+      <label class="check"><input type="checkbox" name="off" /> ⏻ Hiện xong thì tắt TV</label>
+      <div class="status" id="tvSayStatus" role="status"></div>
+      <button>Gửi lên TV</button>
+      <button type="button" class="secondary" id="tvSayClose">Hủy</button>
+    </form>
+  </dialog>
+
+  <dialog id="tvRemoteDialog">
+    <h2>🎮 Điều khiển TV</h2>
+    <div class="meta" id="tvRemoteNow"></div>
+    <div class="tv-remote">
+      <button type="button" class="secondary" data-tv="KEY_RETURN" aria-label="Quay lại">↩ Quay lại</button><button type="button" class="secondary" data-tv="KEY_HOME" aria-label="Màn hình chính">🏠 Chính</button><button type="button" class="secondary" data-tv="KEY_SOURCE" aria-label="Nguồn vào">🔌 Nguồn</button>
+      <button type="button" class="secondary" data-tv="KEY_VOLUP" aria-label="Tăng tiếng">🔊 ＋</button><button type="button" class="secondary" data-tv="KEY_UP" aria-label="Lên">▲</button><button type="button" class="secondary" data-tv="KEY_CHUP" aria-label="Kênh sau">Kênh ＋</button>
+      <button type="button" class="secondary" data-tv="KEY_LEFT" aria-label="Trái">◀</button><button type="button" data-tv="KEY_ENTER">OK</button><button type="button" class="secondary" data-tv="KEY_RIGHT" aria-label="Phải">▶</button>
+      <button type="button" class="secondary" data-tv="KEY_VOLDOWN" aria-label="Giảm tiếng">🔉 －</button><button type="button" class="secondary" data-tv="KEY_DOWN" aria-label="Xuống">▼</button><button type="button" class="secondary" data-tv="KEY_CHDOWN" aria-label="Kênh trước">Kênh －</button>
+      <button type="button" class="secondary" data-tv="KEY_MUTE" aria-label="Tắt tiếng">🔇</button><button type="button" class="secondary" data-tv="KEY_PLAY" aria-label="Phát">⏵ Phát</button><button type="button" class="secondary" data-tv="KEY_PAUSE" aria-label="Dừng hình">⏸ Dừng</button>
+    </div>
+    <label class="tv-volume">🔊 Âm lượng <b id="tvLevelText"></b><input type="range" id="tvLevel" min="0" max="100" step="1" /></label>
+    <details><summary>Bấm số kênh</summary><div class="tv-digits" id="tvDigits"></div></details>
+    <div class="status" id="tvRemoteStatus" role="status"></div>
+    <button type="button" class="secondary" id="tvRemoteClose">Đóng</button>
+  </dialog>
+
+  <dialog id="tvRuleDialog">
+    <form id="tvRuleForm">
+      <h2>⏳ Giờ xem TV</h2>
+      <section>
+        <label>Số phút mỗi ngày (để trống nếu không giới hạn)
+          <input name="limit" type="number" inputmode="numeric" min="0" max="1440" step="1" /></label>
+        <label class="check"><input name="bedtime" type="checkbox" /> 🌙 TV nghỉ trong khoảng giờ</label>
+        <div class="times" id="tvTimes"><label>Từ <input name="start" type="time" value="21:00" /></label><label>Đến <input name="stop" type="time" value="06:00" /></label></div>
+      </section>
+      <label class="check"><input name="weekend" type="checkbox" /> 📅 Cuối tuần dùng luật khác</label>
+      <section class="tv-inner" id="tvWeekend">
+        <label>Số phút mỗi ngày (để trống nếu không giới hạn)
+          <input name="weekendLimit" type="number" inputmode="numeric" min="0" max="1440" step="1" /></label>
+        <label class="check"><input name="weekendBedtime" type="checkbox" /> 🌙 TV nghỉ trong khoảng giờ</label>
+        <div class="times" id="tvWeekendTimes"><label>Từ <input name="weekendStart" type="time" value="22:00" /></label><label>Đến <input name="weekendStop" type="time" value="07:00" /></label></div>
+        <div class="kinds"><label><input type="checkbox" name="day" value="1" /><span>T2</span></label><label><input type="checkbox" name="day" value="2" /><span>T3</span></label><label><input type="checkbox" name="day" value="3" /><span>T4</span></label><label><input type="checkbox" name="day" value="4" /><span>T5</span></label><label><input type="checkbox" name="day" value="5" /><span>T6</span></label><label><input type="checkbox" name="day" value="6" /><span>T7</span></label><label><input type="checkbox" name="day" value="0" /><span>CN</span></label></div>
+      </section>
+      <label>👀 Xem liền một mạch quá số phút này thì nhắc nghỉ mắt và báo cho bạn (để trống nếu không cần)
+        <input name="long" type="number" inputmode="numeric" min="10" max="600" step="1" placeholder="45" /></label>
+      <label id="tvRest">Rồi TV nghỉ bao nhiêu phút (để trống: chỉ nhắc)
+        <input name="rest" type="number" inputmode="numeric" min="1" max="240" step="1" placeholder="10" /></label>
+      <label>Khi hết giờ <select name="end"><option value="off">Hiện lý do 15 giây rồi tắt TV</option><option value="tell">Chỉ nhắc trên TV và báo cho tôi</option></select></label>
+      <label class="check"><input name="warn" type="checkbox" /> ⏰ Báo trước 5 phút trên TV</label>
+      <label class="check"><input name="study" type="checkbox" /> 📚 TV nghỉ khi máy con đang khóa để học hay làm việc</label>
+      <label class="check"><input name="tasks" type="checkbox" /> ✅ Còn việc đã tới giờ, hoặc bài được giao chưa làm, thì TV nghỉ</label>
+      <label class="check"><input name="remind" type="checkbox" /> 🔔 Tới giờ một việc của con thì nhắc cả trên TV</label>
+      <label>🔊 Âm lượng tối đa (để trống nếu không giới hạn)
+        <input name="volume" type="number" inputmode="numeric" min="1" max="100" step="1" /></label>
+      <div class="status" id="tvRuleStatus" role="status"></div>
+      <button>Lưu</button>
+      <button type="button" class="secondary" id="tvRuleClose">Hủy</button>
+    </form>
+  </dialog>
+
+  <dialog id="tvAppDialog">
+    <form id="tvAppForm">
+      <h2 id="tvAppTitle"></h2>
+      <button type="button" class="secondary" id="tvAppNow"></button>
+      <label class="check"><input type="radio" name="mode" value="free" /> ✅ Theo giờ chung của TV</label>
+      <label class="check"><input type="radio" name="mode" value="always" /> ⭐ Luôn cho phép, kể cả khi TV hết giờ</label>
+      <label class="check"><input type="radio" name="mode" value="limited" /> ⏳ Giới hạn riêng</label>
+      <label class="check"><input type="radio" name="mode" value="blocked" /> ⛔ Chặn: mở ra là bị đóng</label>
+      <div class="tv-inner" id="tvAppLimits">
+        <label>Số phút mỗi ngày <input name="limit" type="number" inputmode="numeric" min="0" max="1440" step="1" /></label>
+        <label class="check"><input name="bedtime" type="checkbox" /> Nghỉ trong khoảng giờ</label>
+        <div class="times" id="tvAppTimes"><label>Từ <input name="start" type="time" /></label><label>Đến <input name="stop" type="time" /></label></div>
+      </div>
+      <div class="status" id="tvAppStatus" role="status"></div>
+      <button>Lưu</button>
+      <button type="button" class="secondary" id="tvAppClose">Hủy</button>
+    </form>
+  </dialog>
+
+  <dialog id="tvLinkDialog">
+    <h2>⚙️ Kết nối TV</h2>
+    <p id="tvLinkName"></p>
+    <button type="button" id="tvCheck">🩺 Kiểm tra kết nối</button>
+    <ul class="tv-checks" id="tvChecks"></ul>
+    <button type="button" class="secondary" id="tvAskAgain">🙋 Xin phép lại trên TV</button>
+    <button type="button" class="secondary" id="tvChange">🔍 Chọn TV khác</button>
+    <div id="tvFoundAgain"></div>
+    <button type="button" class="secondary" id="tvForget">🗑 Thôi quản lý TV này</button>
+    <div class="status" id="tvLinkStatus" role="status"></div>
+    <button type="button" class="secondary" id="tvLinkClose">Đóng</button>
+  </dialog>
+
   <dialog id="historyDialog" class="full">
     <header><h2 id="historyTitle"></h2><button type="button" class="secondary small" id="historyClose">Đóng</button></header>
     <form id="historyForm">
@@ -312,13 +548,14 @@
         <div class="status" id="chatStatus" role="status"></div>
       </section></header>
     <div class="pick-bar" id="lessonPickBar" hidden></div>
-    <button type="button" class="secondary small" id="lessonBack" hidden>‹ Tất cả bài</button>
+    <button type="button" class="secondary small" id="lessonBack" data-inner-back hidden>‹ Tất cả bài</button>
     <section id="lessonNew">
       <button type="button" class="secondary small" id="bookOpen">📒 Sổ lỗi sai</button>
       <button type="button" class="secondary small" id="readingOpen">🎤 Luyện đọc tiếng Anh</button>
+      <button type="button" class="secondary small" id="looksOpen">🔎 Hỏi bài, tra từ</button>
       <section id="lessonWaitingBox" hidden><h3>⏳ Đang chờ làm</h3><div id="lessonWaiting"></div></section>
       <section id="lessonGradeBox" hidden><h3>📝 Chờ bạn chấm</h3><div id="lessonGrade"></div></section>
-      <form class="group" id="lessonForm">
+      <form class="group" id="lessonForm" data-draft>
         <h3>📚 Giao bài mới</h3>
         <label>Tên bài <input name="title" maxlength="100" placeholder="Toán, trang 25" /></label>
         <label class="pick">＋ Chọn đề bài: ảnh, PDF, Word, audio <input id="lessonFiles" type="file" multiple /></label>
@@ -356,7 +593,7 @@
           <button class="secondary">Lưu</button></details>
         <div class="status" id="planStatus" role="status"></div>
       </form>
-      <div class="group compare"><div id="lessonQuestions"></div><div><div id="lessonAnswers"></div><div id="lessonPicks" hidden></div><div class="run-text" id="lessonAnswerText" hidden></div><p id="lessonNoAnswer"><span data-child></span> chưa gửi bài làm nào.</p></div></div>
+      <div class="group compare"><div id="lessonQuestions"></div><div><div id="lessonAnswers"></div><div id="lessonPicks" hidden></div><div class="run-text" id="lessonAnswerText" hidden></div><div class="run-text" id="lessonInTime" hidden></div><p id="lessonNoAnswer"><span data-child></span> chưa gửi bài làm nào.</p></div></div>
       <button type="button" class="secondary" id="compareOpen">◫ Xem hai bên: đề, đáp án, bài làm</button>
       <div class="group" id="lessonMarks" hidden></div>
       <section class="group" id="lessonBook" aria-labelledby="bookHead" hidden>
@@ -381,9 +618,10 @@
         <h3 id="guideHead">🔑 Đáp án</h3>
         <div class="guide-asked" id="guideAsked" hidden><div id="guideAskedText"></div>
           <div class="actions"><button type="button" class="secondary" id="guideNo">Để con làm thêm</button><button type="button" id="guideYes"></button></div></div>
-        <div id="guideWorking" hidden><div id="guideStep" role="status"></div><div class="meta" id="guideWait"></div>
+        <div id="guideWorking" hidden><div id="guideSteps" class="progress" hidden></div><div id="guideStep" role="status"></div><div class="meta" id="guideWait"></div>
           <div class="actions tools"><button type="button" class="secondary small" id="guideStop"></button><button type="button" class="small" id="guideAgain">Làm tiếp</button></div></div>
         <p id="guideHint">Viết, chụp ảnh, kèm tệp, hoặc nhờ AI soạn. <span data-child></span> chỉ thấy khi bạn cho xem.</p>
+        <p id="guideBare" hidden>Đề này được soạn không kèm đáp án. Bấm <b>🤖 AI soạn đáp án</b>: hai AI giải riêng rồi so với nhau, xong thì phiếu trả lời cũng được so tự động.</p>
         <div class="left low" id="guideDoubts" hidden></div>
         <div class="guide-peek" id="guidePeek" role="region" aria-label="Đáp án" tabindex="0" hidden></div>
         <form id="guideForm" hidden>
@@ -427,13 +665,30 @@
         <h3>✍️ Chấm bài</h3>
         <label>Điểm <input name="score" maxlength="20" inputmode="decimal" placeholder="Ví dụ 9" /></label>
         <label>Nhận xét <textarea name="comment" maxlength="1000" rows="3"></textarea></label>
-        <label>🎁 Thưởng phút dùng máy hôm nay, khi chấm xong <input name="reward" type="number" inputmode="numeric" min="0" max="240" step="1" placeholder="0" /></label>
+        <label>🎁 Thưởng phút dùng máy <span id="reviewRewardDay">hôm nay</span>, khi chấm xong <input name="reward" type="number" inputmode="numeric" min="0" max="240" step="1" placeholder="0" /></label>
         <button id="reviewReturn" class="secondary"></button>
         <button id="reviewDone"></button>
         <p id="reviewHint" hidden>📶 Máy của <span data-child></span> đang mất mạng: trả lại bây giờ thì giờ làm vẫn tính ngay. Nên đợi máy có mạng, hoặc nhớ thêm giờ sau.</p>
         <div class="status" id="reviewStatus" role="status"></div>
       </form>
       <div class="group" id="lessonResult" hidden></div>
+      <form class="group" id="lessonRedo" aria-labelledby="redoHead" hidden>
+        <h3 id="redoHead">🔁 Làm lại bài này</h3>
+        <div id="redoTries"></div>
+        <p id="redoOpen" hidden></p>
+        <details id="redoBox"><summary>Cho làm lại</summary>
+          <p>Cùng đề, bài làm trống. Bài cũ và điểm vẫn còn để so.</p>
+          <div class="segments three" role="radiogroup" aria-label="Khi nào làm lại">
+            <label><input type="radio" name="start" value="wait" checked /><span>⏳ Để chờ</span></label>
+            <label><input type="radio" name="start" value="at" /><span>🕒 Hẹn giờ</span></label>
+            <label><input type="radio" name="start" value="now" /><span>▶ Ngay</span></label>
+          </div>
+          <label id="redoAt" hidden>Bắt đầu lúc <input name="startAt" type="datetime-local" /></label>
+          <label>Thời gian làm (phút) <input name="minutes" type="number" inputmode="numeric" min="5" max="480" step="1" required /></label>
+          <label class="check"><input type="checkbox" name="hide" checked /> <span>Ẩn đáp án, bài làm và bài chữa cũ tới khi <span data-child></span> nộp</span></label>
+          <button id="redoSend"></button></details>
+        <div class="status" id="redoStatus" role="status"></div>
+      </form>
       <button type="button" class="remove" id="lessonDelete">🗑 Xóa bài này</button>
     </section>
   </dialog>
@@ -463,6 +718,11 @@
   <dialog id="tasksDialog" class="full">
     <header><h2 id="tasksTitle"></h2><button type="button" class="secondary small" id="tasksClose">Đóng</button></header>
     <div class="pick-bar" id="taskPickBar" hidden></div>
+    <form id="taskSay" data-draft>
+      <label for="taskSaid">🤖 Nói hoặc gõ việc muốn nhắc</label>
+      <div class="inline"><input id="taskSaid" name="said" maxlength="500" autocomplete="off" enterkeyhint="go" placeholder="Nhắc con uống thuốc 8 giờ tối tới thứ Sáu" /><button class="small">Tạo</button></div>
+      <div class="status" id="taskSayStatus" role="status"></div>
+    </form>
     <div class="templates" id="taskTemplates"></div>
     <button type="button" id="taskAdd">＋ Thêm việc</button>
     <button type="button" class="secondary" id="taskNotes">📷 Lời dặn của cô thành việc</button>
@@ -474,7 +734,7 @@
   </dialog>
 
   <dialog id="notesDialog" class="full">
-    <header><h2>📷 Lời dặn thành việc</h2><button type="button" class="secondary small" id="notesClose">Đóng</button></header>
+    <header><h2 id="notesTitle">📷 Lời dặn thành việc</h2><button type="button" class="secondary small" id="notesClose">Đóng</button></header>
     <form class="group" id="notesForm">
       <p>Chụp sổ dặn dò, bảng thông báo, hoặc dán tin nhắn của cô. AI tách thành từng việc, bạn xem lại rồi mới thêm.</p>
       <label class="pick">📷 Chụp hoặc chọn ảnh <input id="notesFiles" type="file" accept="image/*" multiple /></label>
@@ -482,7 +742,7 @@
       <label>Hoặc dán lời dặn <textarea name="text" rows="4" maxlength="5000" placeholder="Mai các con mang màu vẽ, làm bài 3 trang 25 Toán…"></textarea></label>
       <button>🤖 Tách thành việc</button>
       <div class="status" id="notesStatus" role="status"></div>
-      <details><summary>🔒 Những gì được gửi đi</summary><p>Ảnh và chữ ở trên được gửi tới AI của Cloudflare, nơi đang chạy server này (hoặc Groq, nếu bạn bật dự phòng), và không được lưu lại. Che bớt tên, số điện thoại của người khác nếu có.</p></details>
+      <details><summary>🔒 Những gì được gửi đi</summary><p>Ảnh và chữ ở trên được gửi tới AI của Cloudflare, nơi đang chạy server này (hoặc nguồn AI khác bạn đã thêm), và không được lưu lại. Che bớt tên, số điện thoại của người khác nếu có.</p></details>
     </form>
     <form id="notesDrafts" hidden>
       <h3>Xem lại từng việc</h3>
@@ -516,7 +776,8 @@
 
   <dialog id="taskDialog" class="full">
     <header><h2 id="taskDialogTitle"></h2><button type="button" class="secondary small" id="taskCancel">Đóng</button></header>
-    <form id="taskForm">
+    <p class="said" id="taskFrom" hidden></p>
+    <form id="taskForm" data-draft>
       <section class="group">
         <label>Tên việc <input name="title" maxlength="100" required placeholder="Dọn phòng" /></label>
         <label>Nội dung <textarea name="note" maxlength="1000" rows="2" placeholder="Gấp chăn, quét nhà, lau bàn học"></textarea></label>
@@ -569,6 +830,12 @@
         <p id="taskSpeakNote"></p>
         <label class="check" id="taskSpeakAlways"><input type="checkbox" name="speakAlways" /> <span>⭐ Quan trọng: đọc cả trong giờ yên lặng, giờ nghỉ hoặc khi máy để im lặng</span></label>
       </section>
+      <section class="group" id="taskNag">
+        <label>🔁 Nhắc lại khi chưa xong, mỗi mấy phút <input name="nagEvery" type="number" inputmode="numeric" min="1" max="720" step="1" placeholder="Không nhắc lại" /></label>
+        <div class="quick" data-quick="nagEvery"></div>
+        <label class="check"><input type="checkbox" name="must" /> 📌 Bắt buộc: nhắc tới khi làm xong</label>
+        <p id="taskMustNote"></p>
+      </section>
       <section class="group">
         <label class="check"><input type="checkbox" name="lock" /> 🔒 Khóa máy trong lúc làm</label>
         <p id="taskLockNote"></p>
@@ -578,8 +845,6 @@
         <summary>Tùy chọn thêm</summary>
         <label>Báo trước mấy phút <input name="remindBefore" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="Không báo trước" /></label>
         <div class="quick" data-quick="remindBefore"></div>
-        <div id="taskNag"><label>Nhắc lại khi chưa xong, mỗi mấy phút <input name="nagEvery" type="number" inputmode="numeric" min="1" max="720" step="1" placeholder="Không nhắc lại" /></label>
-        <div class="quick" data-quick="nagEvery"></div></div>
         <label id="taskReward">🎁 Thưởng phút dùng máy khi bạn bấm "Đạt" <input name="reward" type="number" inputmode="numeric" min="0" max="240" step="1" /></label>
       </details>
       <button>Lưu</button>
@@ -596,12 +861,20 @@
       <details><summary>7 ngày gần đây</summary><div id="serverDays"></div></details>
       <p>Dung lượng là số thật. Các số khác do server tự đếm nên có thể thấp hơn thực tế một ít, và chỉ tính phần của app này. <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank" rel="noreferrer">Xem số chính thức trên Cloudflare</a></p></section>
     <section class="group"><h3>🤖 AI giúp việc học</h3>
-      <label class="check"><input type="checkbox" id="aiOn" /> Cho phép dùng AI: đọc bài làm, soạn đề, gợi ý cho con</label>
-      <div id="aiUsed"></div>
-      <p>Chạy khi người quản lý bấm nhờ, hoặc khi con xin gợi ý trong bài mà bạn cho phép. Ảnh, video bài làm, ảnh đề, các lỗi được chọn hay câu con hỏi được gửi tới AI của Cloudflare, nơi đang chạy server này; Cloudflare không giữ lại và không dùng để huấn luyện AI. Khi soạn đề có tìm trên mạng, chỉ môn, lớp, kỳ thi và chủ đề được gửi tới dịch vụ tìm kiếm.</p>
-      <label class="check"><input type="checkbox" id="spareOn" /> Dự phòng bằng Groq khi Cloudflare hết lượt</label>
-      <div class="meta" id="spareUsed"></div>
-      <div class="status" id="aiOnStatus" role="status"></div></section>
+      <div id="aiSource" class="ai-advice" role="status"></div>
+      <label class="check"><input type="checkbox" id="aiOn" /> Bật AI cho cả nhà</label>
+      <p>Đây là công tắc chung. Tắt thì mọi chức năng AI nghỉ và không gì được gửi đi, còn các nguồn và khóa bên dưới vẫn giữ nguyên.</p>
+      <div class="status" id="aiOnStatus" role="status"></div>
+      <div id="aiAdvice"></div>
+      <h4>🔌 Các nguồn AI</h4>
+      <div id="aiFirst"></div>
+      <p>Hết lượt thì app tự chuyển, lần lượt từ trên xuống theo thứ tự dưới đây.</p>
+      <div id="aiSources"></div>
+      <button type="button" class="secondary" id="aiAdd">➕ Thêm nguồn AI</button>
+      <p id="aiAddNot" hidden>Thêm nguồn, đổi khóa và gỡ nguồn thì chỉ máy quản lý chính làm được. Máy đang mượn quyền vẫn bật tắt và xếp thứ tự được.</p>
+      <div class="status" id="aiSourceStatus" role="status"></div>
+      <div id="aiMore"></div>
+      <p>AI chỉ chạy khi người quản lý bấm nhờ, hoặc khi con dùng phần mà bạn cho phép. Cloudflare, nơi đang chạy server này, không giữ lại nội dung và không dùng để huấn luyện AI. Khi soạn đề có tìm trên mạng, chỉ môn, lớp, kỳ thi và chủ đề được gửi tới dịch vụ tìm kiếm.</p></section>
     <section class="group" id="updateBox">
       <h3>⬆️ Phiên bản server</h3>
       <p id="updateText">Đang kiểm tra…</p>
@@ -647,6 +920,25 @@
     </section>
   </dialog>
 
+  <dialog id="aiAddDialog" class="full">
+    <header><h2 id="aiAddTitle">Thêm nguồn AI</h2><button type="button" class="secondary small" id="aiAddClose">Đóng</button></header>
+    <form id="aiAddForm" class="group" autocomplete="off">
+      <div id="aiKinds" class="ai-kinds" role="radiogroup" aria-label="Chọn hãng"></div>
+      <p id="aiAddAbout" class="ai-advice low"></p>
+      <p id="aiAddSteps"></p>
+      <label id="aiAddUrl" hidden>Địa chỉ API <input name="url" type="url" maxlength="200" placeholder="https://api.example.com/v1" /></label>
+      <label id="aiAddName" hidden>Tên để gọi <input name="name" maxlength="30" placeholder="Không bắt buộc" /></label>
+      <label>Khóa API <input name="key" type="password" autocomplete="off" spellcheck="false" maxlength="400" required placeholder="Dán khóa vào đây" /></label>
+      <div id="aiAddModel" hidden><label>Mô hình <input name="model" maxlength="120" autocapitalize="off" spellcheck="false" placeholder="Để trống để xem danh sách" /></label><select id="aiModelPick" aria-label="Chọn mô hình trong danh sách" hidden></select></div>
+      <label class="check" id="aiAddChild" hidden><input type="checkbox" name="child" /><span>Cho cả việc con bấm. Điều khoản của hãng có cho trẻ em dùng.</span></label>
+      <label class="check" id="aiAddAgree" hidden><input type="checkbox" name="agree" /><span></span></label>
+      <button id="aiAddGo">🔍 Kiểm tra và thêm</button>
+      <div id="aiProbe" class="probe" hidden></div>
+      <div class="status" id="aiAddStatus" role="status"></div>
+      <p>App thử khóa thật trước khi lưu, tốn một tới vài lượt. Khóa được mã hóa trên server của nhà bạn và không hiện lại ở đâu. Chỉ máy quản lý chính nhập được khóa.</p>
+    </form>
+  </dialog>
+
   <dialog id="album" class="full">
     <header><h2>Ảnh đã chụp</h2><button type="button" class="secondary small" id="albumClose">Đóng</button></header>
     <div id="albumNew"></div>
@@ -659,7 +951,7 @@
     <details class="group" id="sayBox"><summary>🗣 Đặt luật bằng lời</summary>
       <form id="sayForm">
         <label>Nói hoặc gõ luật muốn đặt <textarea name="said" rows="2" maxlength="500" required placeholder="Cấm TikTok sau 9 giờ tối, cuối tuần chơi Roblox 2 tiếng"></textarea></label>
-        <p>Muốn nói thì bấm micro trên bàn phím. Câu này và tên các ứng dụng được gửi tới AI của Cloudflare (hoặc Groq, nếu bạn bật dự phòng); bạn xem lại rồi luật mới có hiệu lực.</p>
+        <p>Muốn nói thì bấm micro trên bàn phím. Câu này và tên các ứng dụng được gửi tới AI của Cloudflare (hoặc nguồn AI khác bạn đã thêm); bạn xem lại rồi luật mới có hiệu lực.</p>
         <button class="secondary">Xem trước</button>
         <div class="status" id="sayStatus" role="status"></div>
       </form>
@@ -695,6 +987,12 @@
       <div class="times"><label>Ngày <select name="day"></select></label><label>Ứng dụng <select name="app"></select></label></div>
       <input name="text" type="search" placeholder="Tìm trong lịch sử" aria-label="Tìm trong lịch sử" />
     </form>
+    <section class="group" id="scanBox">
+      <button type="button" class="secondary small" id="scanStart"></button>
+      <div class="status" id="scanStatus" role="status"></div>
+      <p class="meta" id="scanNote">Có trong danh sách không có nghĩa là con làm sai: quảng cáo, đường dẫn bấm nhầm cũng được ghi lại.</p>
+      <div id="scanList"></div>
+    </section>
     <div class="status" id="visitsStatus" role="status"></div>
     <div class="meta" id="visitsSum" role="status"></div>
     <div id="visitsBody"></div>
@@ -713,10 +1011,10 @@
         <button type="button" class="secondary small" id="webHistory">Xem lịch sử web</button>
       </section>
       <section class="group">
-        <label class="check"><input type="checkbox" name="adult" /> 🔞 Chặn trang người lớn và trang độc hại</label>
-        <label class="check"><input type="checkbox" name="safeSearch" /> 🔎 Tìm kiếm an toàn (Google, Bing, DuckDuckGo)</label>
-        <label>▶️ YouTube
-          <select name="youtube"><option value="off">Không lọc</option><option value="moderate">Hạn chế vừa</option><option value="strict">Hạn chế chặt</option></select></label>
+        <div class="with-info"><label class="check"><input type="checkbox" name="adult" /> 🔞 Chặn trang người lớn và trang độc hại</label><button type="button" class="info-button" data-about="adult" aria-label="Chặn trang người lớn hoạt động thế nào"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg></button></div>
+        <div class="with-info"><label class="check"><input type="checkbox" name="safeSearch" /> 🔎 Tìm kiếm an toàn (Google, Bing, DuckDuckGo)</label><button type="button" class="info-button" data-about="safeSearch" aria-label="Tìm kiếm an toàn hoạt động thế nào"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg></button></div>
+        <div class="with-info"><label class="youtube">▶️ YouTube
+          <select name="youtube"><option value="off">Không lọc</option><option value="moderate">Hạn chế vừa</option><option value="strict">Hạn chế chặt</option></select></label><button type="button" class="info-button" data-about="youtube" aria-label="Các mức YouTube khác nhau thế nào"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg></button></div>
       </section>
       <section class="group">
         <h3>⛔ Chặn thêm trang</h3>
@@ -725,14 +1023,17 @@
         <div class="inline"><input id="blockedInput" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tiktok.com hoặc dán đường dẫn" aria-label="Trang cần chặn" /><button type="button" class="secondary small" id="blockedAdd">Thêm</button></div>
       </section>
       <section class="group">
-        <h3>🔎 Từ khóa cần để ý</h3>
+        <div class="with-info"><h3>🔎 Từ khóa cần để ý</h3><button type="button" class="info-button" data-about="words" aria-label="Từ khóa hoạt động thế nào"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg></button></div>
         <p>Tìm trong từ khóa đã gõ, tên trang, tên video, địa chỉ trang và câu hỏi gửi AI. Có dấu hay không dấu đều nhận ra.</p>
         <div class="domains" id="wordsList"></div>
+        <p id="graveHint">Chạm vào một từ để đánh dấu <b>🚨 Nghiêm trọng</b>: máy khóa trình duyệt cho tới khi người đang dùng chụp khuôn mặt gửi cho bạn.</p>
         <div class="inline"><input id="wordsInput" type="text" autocapitalize="off" maxlength="600" placeholder="cờ bạc, cá độ" aria-label="Từ khóa cần để ý" /><button type="button" class="secondary small" id="wordsAdd">Thêm</button></div>
-        <div class="segments two" id="wordAction" role="radiogroup" aria-label="Khi gặp từ khóa">
-          <label><input type="radio" name="blockWords" value="0" checked /><span>🔔 Chỉ báo tôi</span></label>
-          <label><input type="radio" name="blockWords" value="1" /><span>⛔ Báo và chặn</span></label>
+        <div class="segments three" id="wordAction" role="radiogroup" aria-label="Khi gặp từ khóa">
+          <label><input type="radio" name="blockWords" value="0" checked /><span>🔔 Chỉ báo</span></label>
+          <label><input type="radio" name="blockWords" value="1" /><span>⛔ Chặn</span></label>
+          <label><input type="radio" name="blockWords" value="2" /><span>🙏 Chặn, cho xin</span></label>
         </div>
+        <p id="wordHint"></p>
         <button type="button" class="secondary small" id="sampleWords">＋ Thêm bộ từ khóa gợi ý</button>
       </section>
       <section class="group">
@@ -740,10 +1041,62 @@
         <div class="domains" id="allowedList"></div>
         <div class="inline"><input id="allowedInput" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Trang bị chặn nhầm" aria-label="Trang luôn cho vào" /><button type="button" class="secondary small" id="allowedAdd">Thêm</button></div>
       </section>
-      <button id="webSave">Lưu</button>
-      <div class="status" id="webStatus" role="status"></div>
+      <div class="save-bar"><div class="status" id="webStatus" role="status"></div><button id="webSave">Lưu</button></div>
     </form>
     <p>Trang bị chặn và từ khóa gặp phải nằm trong Thông báo → 🌐 Web.</p>
+  </dialog>
+
+  <dialog id="webLeave">
+    <form method="dialog">
+      <h2>Bạn chưa lưu thay đổi</h2>
+      <p>Máy của <span data-child></span> chỉ nhận những thay đổi đã lưu.</p>
+      <button value="save">Lưu rồi đóng</button>
+      <button value="drop" class="secondary">Bỏ thay đổi</button>
+      <button value="" class="secondary">Ở lại sửa tiếp</button>
+    </form>
+  </dialog>
+  <dialog id="webAbout">
+    <section data-about="adult">
+      <h2>🔞 Chặn trang người lớn và trang độc hại</h2>
+      <h3>Khi bật</h3>
+      <p>Muốn mở một trang, máy phải hỏi xem trang đó nằm ở đâu trên mạng. ParentControl nhận câu hỏi này ngay trên máy của <span data-child></span> và chuyển cho Cloudflare, nơi có sẵn danh sách trang người lớn, lừa đảo và chứa mã độc. Cloudflare không trả lời thì hỏi CleanBrowsing. Trang nằm trong danh sách thì không mở được.</p>
+      <p>Có tác dụng trong mọi trình duyệt và ứng dụng, cả cửa sổ ẩn danh. <span data-child></span> thấy trang báo lỗi kết nối. Bạn thấy tên trang trong Thông báo → 🌐 Web.</p>
+      <h3>Không chặn được</h3>
+      <ul><li>Từng ảnh, bài đăng nằm trong Facebook, X, Reddit… vì chúng chung một tên miền. Hãy chặn cả trang đó, hoặc dùng từ khóa.</li><li>Trang quá mới, chưa có trong danh sách.</li></ul>
+      <h3>Nên biết</h3>
+      <p>Chỉ tên trang được gửi đi hỏi. Nội dung trang không đi qua hai nơi này hay ParentControl. Trang bị chặn nhầm thì thêm vào ✅ Luôn cho vào.</p>
+    </section>
+    <section data-about="safeSearch">
+      <h2>🔎 Tìm kiếm an toàn</h2>
+      <h3>Khi bật</h3>
+      <p>Google, Bing và DuckDuckGo đều có bản tìm kiếm an toàn. Máy của <span data-child></span> luôn được dẫn tới bản đó: hình ảnh, video và trang phản cảm bị bỏ khỏi kết quả. Tắt trong phần cài đặt của trang tìm kiếm cũng không có tác dụng.</p>
+      <h3>Không làm được</h3>
+      <ul><li>Không cấm từ được tìm, chỉ lọc kết quả. Muốn chặn từ thì dùng 🔎 Từ khóa cần để ý.</li><li>Không có tác dụng với Cốc Cốc, Yahoo, Yandex và các trang tìm kiếm khác. Nếu cần, thêm chúng vào ⛔ Chặn thêm trang.</li><li>Không cản việc gõ thẳng địa chỉ một trang. Nên bật cùng 🔞 Chặn trang người lớn.</li></ul>
+    </section>
+    <section data-about="youtube">
+      <h2>▶️ Ba mức YouTube</h2>
+      <dl><dt>Không lọc</dt><dd>YouTube như bình thường, ParentControl không can thiệp.</dd>
+        <dt>Hạn chế vừa</dt><dd>YouTube ẩn những video có thể dành cho người lớn. Vẫn xem được nhiều video hơn hẳn mức chặt.</dd>
+        <dt>Hạn chế chặt</dt><dd>Mức kỹ nhất của YouTube. Ẩn nhiều video hơn, có thể ẩn cả bài hát và video học tập bình thường.</dd></dl>
+      <h3>Giống nhau ở hai mức hạn chế</h3>
+      <ul><li>Có tác dụng cả trong ứng dụng YouTube lẫn trình duyệt, và <span data-child></span> không tự tắt được.</li><li>Không xem được bình luận.</li><li>Chính YouTube quyết định ẩn video nào, dựa vào tên, mô tả và kết quả kiểm duyệt. Vẫn có thể sót hoặc ẩn nhầm.</li><li>Không giới hạn giờ xem. Muốn vậy thì đặt trong Ứng dụng.</li></ul>
+      <p>Con nhỏ nên chọn mức chặt. Con lớn hay học qua YouTube thì mức vừa dễ dùng hơn. Đổi mức xong, đóng hẳn YouTube trên máy đó rồi mở lại sau một phút.</p>
+    </section>
+    <section data-about="words">
+      <h2>🔎 Từ khóa cần để ý</h2>
+      <h3>Tìm ở đâu</h3>
+      <p>Từ đã tìm, tên và địa chỉ trang, tên video, câu hỏi gửi AI. ParentControl không đọc nội dung bên trong trang, nên trang chỉ nhắc từ khóa trong bài viết sẽ không bị phát hiện.</p>
+      <h3>Ba cách xử lý</h3>
+      <dl><dt>🔔 Chỉ báo</dt><dd><span data-child></span> vẫn xem được, bạn nhận thông báo.</dd>
+        <dt>⛔ Chặn</dt><dd>Máy thoát khỏi trang và báo cho bạn.</dd>
+        <dt>🙏 Chặn, cho xin</dt><dd>Máy thoát khỏi trang, báo cho bạn và hiện nút xin phép. <span data-child></span> bấm nút thì máy gửi yêu cầu kèm vị trí, ảnh camera trước và sau. Bạn cho mở 15 phút, 1 giờ, hết hôm nay hoặc từ chối.</dd></dl>
+      <p>Ảnh chỉ chụp sau khi <span data-child></span> bấm xin, vì chụp bất ngờ có thể trúng lúc riêng tư. Lúc chụp luôn có chấm đỏ 📷. Ảnh cũng nằm trong kho ảnh của bạn.</p>
+      <h3>🚨 Từ khóa nghiêm trọng</h3>
+      <p>Dùng khi bạn cần biết chính xác ai đang cầm máy. Chạm vào từ khóa để đánh dấu. Khi gặp từ đó, dù bạn chọn cách nào ở trên:</p>
+      <ul><li>Máy thoát khỏi trang, khóa trình duyệt và các ứng dụng xem, tìm kiếm. Bạn nhận thông báo kèm vị trí.</li><li>Người đang dùng phải tự chụp khuôn mặt mới dùng tiếp được. Máy chỉ nhận ảnh thấy rõ khuôn mặt, cắt lấy phần đó gửi cho bạn, phần còn lại bị xóa.</li><li>Không ai chụp thì trình duyệt vẫn khóa, tới khi bạn mở hoặc hết 12 giờ. Gọi điện, nhắn tin, SOS và ứng dụng khác vẫn dùng được.</li></ul>
+      <p>Từ khóa về tự làm đau, bỏ nhà không đánh dấu được: lúc đó <span data-child></span> cần giúp, không nên bị bắt chụp ảnh. Người khác vẫn có thể đưa một tấm ảnh có sẵn trước camera, nên hãy nhìn kỹ ảnh nhận được.</p>
+    </section>
+    <form method="dialog"><button class="secondary">Đã hiểu</button></form>
   </dialog>
 
   <dialog id="ruleDialog">
@@ -808,7 +1161,7 @@
       <form class="group" id="readingForm">
         <label>Đoạn tiếng Anh <textarea name="text" rows="6" maxlength="1500" required placeholder="My name is Lan. I am nine years old…"></textarea></label>
         <label>Tên (không bắt buộc) <input name="title" maxlength="80" /></label>
-        <p>Con bấm 🎤 rồi đọc to, tối đa 2 phút. Tiếng đọc được gửi tới AI của Cloudflare để chép thành chữ, app so từng từ. Đây không phải chấm phát âm chuẩn; server chỉ giữ lần đọc gần nhất.</p>
+        <p>Con bấm 🎤 rồi đọc to, tối đa 2 phút. Tiếng đọc được gửi tới AI của Cloudflare (hoặc nguồn AI khác mà bạn cho con dùng, không bao giờ là Gemini) để chép thành chữ, app so từng từ. Đây không phải chấm phát âm chuẩn; server chỉ giữ lần đọc gần nhất.</p>
         <button>Gửi cho con</button>
       </form>
     </details>
@@ -817,9 +1170,26 @@
     <div id="readingList"></div>
   </dialog>
 
+  <dialog id="looksDialog" class="full">
+    <header><h2 id="looksTitle"></h2><button type="button" class="secondary small" id="looksClose">Đóng</button></header>
+    <section class="group">
+      <label class="switch-row"><span id="looksLabel"></span><input type="checkbox" class="switch" id="looksOn" /></label>
+      <p class="meta"><span data-child></span> tra từ, hỏi ngữ pháp, hỏi cách làm bài trong Góc gia đình. Hỏi bài tập thì AI chỉ hướng dẫn cách làm, không đưa đáp án; hỏi chuyện ngoài việc học thì từ chối. Lúc đang làm bài bạn giao, nút này tạm tắt.</p>
+      <details><summary>🔒 Những gì được gửi đi</summary><p>Câu con hỏi được gửi tới AI của Cloudflare (hoặc nguồn AI khác mà bạn cho con dùng, không bao giờ là Gemini). Tra từ tiếng Anh thì riêng từ đó được gửi tới từ điển mở FreeDictionaryAPI (dữ liệu Wiktionary). Con thấy trước lời nhắc rằng bạn xem lại được các câu đã hỏi.</p></details>
+    </section>
+    <div class="status" id="looksStatus" role="status"></div>
+    <div id="looksList"></div>
+    <button type="button" class="remove" id="looksClear" hidden>🗑 Xóa hết</button>
+  </dialog>
+
   <dialog id="bookDialog" class="full">
     <header><h2 id="bookTitle"></h2><button type="button" class="secondary small" id="bookClose">Đóng</button></header>
     <button type="button" class="secondary small" id="bookPractice">🧩 Nhờ AI soạn bài luyện những lỗi này</button>
+    <section class="group" id="reviewBox">
+      <label class="switch-row"><span>🗓 Tự soạn đề ôn mỗi sáng thứ Bảy</span><input type="checkbox" class="switch" id="reviewOn" /></label>
+      <p class="meta" id="reviewNote"></p>
+      <button type="button" class="secondary small" id="reviewNow">🧩 Soạn đề ôn ngay</button>
+    </section>
     <details><summary>✏️ Tự ghi một lỗi, như lỗi trong vở</summary>
       <form class="group" id="bookForm">
         <label>Câu hỏi <textarea name="asked" rows="2" maxlength="2500" required placeholder="Tính 3/4 + 1/2"></textarea></label>
@@ -834,7 +1204,7 @@
 
   <dialog id="practiceDialog" class="full">
     <header><h2>🧩 Soạn đề, bài luyện</h2><button type="button" class="secondary small" id="practiceClose">Đóng</button></header>
-    <button type="button" class="secondary small" id="practiceBack" hidden>‹ Soạn đề khác, xem đề đã soạn</button>
+    <button type="button" class="secondary small" id="practiceBack" data-inner-back hidden>‹ Soạn đề khác, xem đề đã soạn</button>
     <section id="practiceHome">
       <form class="group" id="practiceForm">
         <label><span id="practiceAsk">Bạn muốn đề thế nào?</span>
@@ -851,15 +1221,19 @@
           <label class="check"><input type="checkbox" id="practiceSoundOnly" /> Chỉ soạn câu hỏi cho bài nghe này</label>
           <p>AI chép lời rồi soạn câu hỏi. Con nghe đúng tệp này.</p>
         </div>
+        <label id="practiceFirstRow" hidden>🔌 Dùng AI nào trước <select name="first"></select></label>
+        <label class="check"><input type="checkbox" name="answers" checked /> 🔑 Soạn luôn đáp án</label>
+        <p id="practiceBare" hidden>Chỉ ra đề thì nhanh hơn và đỡ tốn AI, nhưng câu hỏi chưa được giải thử. Cần đáp án thì bấm một nút, lúc nào cũng được.</p>
         <button id="practiceMake">🤖 Soạn đề</button>
         <p id="practiceLeft"></p>
         <div class="status" id="practiceStatus" role="status"></div>
-        <details><summary>🔒 Những gì được gửi đi</summary><p>Yêu cầu, bộ quy tắc, các lỗi được chọn, đề mẫu và tệp nghe được gửi tới AI của Cloudflare, nơi đang chạy server này (hoặc Groq, nếu bạn bật dự phòng). Khi tìm trên mạng, app chỉ gửi môn, lớp, kỳ thi, chủ đề và đường dẫn bạn ghi trong yêu cầu tới dịch vụ tìm kiếm (Parallel hoặc Exa), không kèm tên con. Đừng ghi thông tin riêng của gia đình vào yêu cầu.</p></details>
+        <details><summary>🔒 Những gì được gửi đi</summary><p>Yêu cầu, bộ quy tắc, các lỗi được chọn, đề mẫu và tệp nghe được gửi tới AI của Cloudflare, nơi đang chạy server này (hoặc nguồn AI khác bạn đã thêm). Khi tìm trên mạng, app chỉ gửi môn, lớp, kỳ thi, chủ đề và đường dẫn bạn ghi trong yêu cầu tới dịch vụ tìm kiếm (Parallel hoặc Exa), không kèm tên con. Đừng ghi thông tin riêng của gia đình vào yêu cầu.</p></details>
       </form>
       <section id="practiceLast"></section>
     </section>
     <section class="group" id="practiceWork" hidden>
       <h3 id="examTitle"></h3>
+      <div id="examSteps" class="progress" hidden></div>
       <div id="examStep" role="status"></div>
       <div class="meta" id="examClock"></div>
       <p id="examNote">Bạn có thể đóng màn này để làm việc khác. Đề vẫn được soạn tiếp, xong thì có thông báo.</p>
@@ -874,7 +1248,14 @@
       <label>Tên đề <input id="sheetTitle" maxlength="100" required /></label>
       <label>Thời gian làm (phút) <input id="sheetMinutes" type="number" inputmode="numeric" min="5" max="480" required /></label>
       <details id="sheetSources" hidden><summary></summary><div></div></details>
-      <p>Đáp án, lời giải và lời bài nghe chỉ bạn thấy. ✓ là câu đã được một AI khác hoặc máy tính giải lại và ra cùng đáp án; AI vẫn có thể sai.</p>
+      <div id="sheetKey" hidden>
+        <div class="left low" id="sheetKeyText"></div>
+        <div id="sheetKeySteps" class="progress" hidden></div>
+        <div id="sheetKeyStep" role="status"></div>
+        <button type="button" class="secondary" id="sheetKeyMake"></button>
+        <div class="status" id="sheetKeyStatus" role="status"></div>
+      </div>
+      <p id="sheetHint">Đáp án, lời giải và lời bài nghe chỉ bạn thấy. ✓ là câu đã được một AI khác hoặc máy tính giải lại và ra cùng đáp án; AI vẫn có thể sai.</p>
       <div id="practiceQuestions"></div>
       <button id="practiceUse">Đưa đề vào bài giao</button>
       <button type="button" class="secondary" id="sheetAgain">🔁 Soạn đề khác tương tự</button>
@@ -891,6 +1272,11 @@
       <button type="button" id="examRuleNew">＋ Thêm bộ quy tắc</button>
       <button type="button" class="secondary" id="examRuleRestore">Lấy lại các mẫu có sẵn đã xóa</button>
       <div class="status" id="examRuleStatus" role="status"></div>
+      <details id="shelfBox"><summary id="shelfHead"></summary>
+        <p>Đề thật tìm được trên mạng được giữ ở đây. Lần sau soạn đề cùng môn, cùng lớp thì lấy đề chưa dùng trước, hết mới tìm tiếp.</p>
+        <div id="shelfList"></div>
+        <button type="button" class="remove" id="shelfClear">🗑 Xóa kho đề</button>
+        <div class="status" id="shelfStatus" role="status"></div></details>
     </section>
     <form class="group" id="examRuleForm" hidden>
       <label>Tên <input name="title" maxlength="80" placeholder="Đề thi" required /></label>
@@ -1050,7 +1436,7 @@
         <label><input type="checkbox" name="kind" value="lesson" /><span>📚 Học bài</span></label>
         <label><input type="checkbox" name="kind" value="task" /><span>☑️ Việc</span></label>
         <label><input type="checkbox" name="kind" value="sos" /><span>🆘 SOS</span></label>
-        <label><input type="checkbox" name="kind" value="request" /><span>🙏 Xin phút</span></label>
+        <label><input type="checkbox" name="kind" value="request" /><span>🙏 Xin phép</span></label>
         <label><input type="checkbox" name="kind" value="web" /><span>🌐 Web</span></label>
         <label><input type="checkbox" name="kind" value="photo" /><span>📷 Ảnh chụp</span></label>
         <label><input type="checkbox" name="kind" value="theft" /><span>🛡 Chống trộm</span></label>

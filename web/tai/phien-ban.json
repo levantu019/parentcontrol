@@ -1,15 +1,15 @@
 {
-  "time": "2026-12-26 17:02",
+  "time": "2026-12-27 10:56",
   "child": {
-    "version": "0.54.0",
-    "code": 74,
-    "bytes": 16341463,
-    "sha256": "246cb9645a4744da24e685180d57c8477475690724e92aed31b5212187449570"
+    "version": "0.57.0",
+    "code": 80,
+    "bytes": 16365399,
+    "sha256": "f0d4a007d3e17478b46e5e0448ce01030047d126da0b341dcb00c0d974edb259"
   },
   "family": {
-    "version": "1.13",
-    "code": 14,
-    "bytes": 3366648,
-    "sha256": "26e5be73b2c32c2c1eacb28996798c08baa6992b29dc917119dcaa392ce81b1c"
+    "version": "1.17",
+    "code": 18,
+    "bytes": 3375092,
+    "sha256": "27c483787b8b4ae2ca6988ebadb3497d508638dbf660804f90f21a1a9bd0ee66"
   }
 }

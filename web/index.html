@@ -554,51 +554,20 @@
     <div class="pick-bar" id="lessonPickBar" hidden></div>
     <button type="button" class="secondary small" id="lessonBack" data-inner-back hidden>‹ Tất cả bài</button>
     <section id="lessonNew">
-      <button type="button" class="secondary small" id="bookOpen">📒 Sổ lỗi sai</button>
-      <button type="button" class="secondary small" id="readingOpen">🎤 Luyện đọc tiếng Anh</button>
-      <button type="button" class="secondary small" id="looksOpen">🔎 Hỏi bài, tra từ</button>
-      <button type="button" class="secondary small" id="progressOpen">📈 Tiến bộ theo môn</button>
+      <button type="button" id="assignOpen">＋ Giao bài tập</button>
+      <div class="lesson-links">
+        <button type="button" class="secondary small" id="bookOpen">📒 Sổ lỗi sai</button>
+        <button type="button" class="secondary small" id="readingOpen">🎤 Luyện đọc tiếng Anh</button>
+        <button type="button" class="secondary small" id="looksOpen">🔎 Hỏi bài, tra từ</button>
+        <button type="button" class="secondary small" id="progressOpen">📈 Tiến bộ theo môn</button>
+      </div>
+      <div class="status" id="lessonStatus" role="status"></div>
       <section id="lessonWaitingBox" hidden><h3>⏳ Đang chờ làm</h3><div id="lessonWaiting"></div></section>
       <section id="lessonGradeBox" hidden><h3>📝 Chờ bạn chấm</h3><div id="lessonGrade"></div></section>
       <section id="lessonPlansBox" hidden><h3>🔁 Bài lặp lại</h3><div id="lessonPlans"></div></section>
-      <form class="group" id="lessonForm" data-draft>
-        <h3>📚 Giao bài mới</h3>
-        <label>Tên bài <input name="title" maxlength="100" placeholder="Toán, trang 25" /></label>
-        <label class="pick">＋ Chọn đề bài: ảnh, PDF, Word, audio <input id="lessonFiles" type="file" multiple /></label>
-        <div class="actions tools wrap">
-          <button type="button" class="secondary small" id="practiceOpen">🧩 Nhờ AI soạn đề, bài luyện</button>
-          <button type="button" class="secondary small" id="newForm"></button>
-        </div>
-        <div class="thumbs" id="lessonImages"></div>
-        <label>Đề hoặc lời dặn gõ tay <textarea name="note" rows="2" maxlength="3000" placeholder="Làm bài 1, 2, 3 trang 25 sách Toán. Không cần tệp cũng giao được."></textarea></label>
-        <div class="segments lesson-start" role="radiogroup" aria-label="Khi nào bắt đầu">
-          <label><input type="radio" name="start" value="now" checked /><span>▶ Ngay</span></label>
-          <label><input type="radio" name="start" value="at" /><span>🕒 Hẹn giờ</span></label>
-          <label><input type="radio" name="start" value="wait" /><span>⏳ Để chờ</span></label>
-          <label><input type="radio" name="start" value="repeat" /><span>🔁 Lặp lại</span></label>
-        </div>
-        <div id="lessonRepeat" hidden>
-          <div class="kinds" role="group" aria-label="Các thứ trong tuần">
-            <label><input type="checkbox" name="day" value="1" /><span>T2</span></label><label><input type="checkbox" name="day" value="2" /><span>T3</span></label>
-            <label><input type="checkbox" name="day" value="3" /><span>T4</span></label><label><input type="checkbox" name="day" value="4" /><span>T5</span></label>
-            <label><input type="checkbox" name="day" value="5" /><span>T6</span></label><label><input type="checkbox" name="day" value="6" /><span>T7</span></label>
-            <label><input type="checkbox" name="day" value="0" /><span>CN</span></label>
-          </div>
-          <label>Lúc <input name="at" type="time" value="19:00" /></label>
-        </div>
-        <label id="lessonAt" hidden>Bắt đầu lúc <input name="startAt" type="datetime-local" /></label>
-        <label>Thời gian làm (phút)
-          <input name="minutes" type="number" inputmode="numeric" min="5" max="480" step="1" value="120" required /></label>
-        <label class="check"><input type="checkbox" name="mayHint" /> 💡 Cho xin gợi ý của AI, không có đáp án</label>
-        <label class="check" id="lessonTipsRow"><input type="checkbox" name="tips" /> <span>📝 Soạn sẵn gợi ý cho từng câu, tôi xem lại rồi mới tới con</span></label>
-        <label class="check"><input type="checkbox" name="free" /> <span>🔓 Nộp xong thì mở máy ngay, tôi chấm sau</span></label>
-        <label>Môn <select name="subject"></select></label>
-        <p id="lessonHow"></p>
-        <button id="lessonSend"></button>
-      </form>
-      <div class="status" id="lessonStatus" role="status"></div>
       <h3>Các bài đã làm</h3>
       <button type="button" class="remove" id="lessonPick">🗑 Chọn bài để xóa</button>
+      <div class="status" id="pickStatus" role="status"></div>
       <div id="lessonHistory"></div>
     </section>
     <section id="lessonDetail" hidden>
@@ -717,6 +686,45 @@
       </form>
       <button type="button" class="remove" id="lessonDelete">🗑 Xóa bài này</button>
     </section>
+  </dialog>
+
+  <dialog id="assignDialog" class="full">
+    <header><h2 id="assignTitle"></h2><button type="button" class="secondary small" id="assignClose">Đóng</button></header>
+    <form class="group" id="lessonForm" data-draft>
+      <label>Tên bài <input name="title" maxlength="100" placeholder="Toán, trang 25" /></label>
+      <label class="pick">＋ Chọn đề bài: ảnh, PDF, Word, audio <input id="lessonFiles" type="file" multiple /></label>
+      <div class="actions tools wrap">
+        <button type="button" class="secondary small" id="practiceOpen">🧩 Nhờ AI soạn đề, bài luyện</button>
+        <button type="button" class="secondary small" id="newForm"></button>
+      </div>
+      <div class="thumbs" id="lessonImages"></div>
+      <label>Đề hoặc lời dặn gõ tay <textarea name="note" rows="2" maxlength="3000" placeholder="Làm bài 1, 2, 3 trang 25 sách Toán. Không cần tệp cũng giao được."></textarea></label>
+      <div class="segments lesson-start" role="radiogroup" aria-label="Khi nào bắt đầu">
+        <label><input type="radio" name="start" value="now" checked /><span>▶ Ngay</span></label>
+        <label><input type="radio" name="start" value="at" /><span>🕒 Hẹn giờ</span></label>
+        <label><input type="radio" name="start" value="wait" /><span>⏳ Để chờ</span></label>
+        <label><input type="radio" name="start" value="repeat" /><span>🔁 Lặp lại</span></label>
+      </div>
+      <div id="lessonRepeat" hidden>
+        <div class="kinds" role="group" aria-label="Các thứ trong tuần">
+          <label><input type="checkbox" name="day" value="1" /><span>T2</span></label><label><input type="checkbox" name="day" value="2" /><span>T3</span></label>
+          <label><input type="checkbox" name="day" value="3" /><span>T4</span></label><label><input type="checkbox" name="day" value="4" /><span>T5</span></label>
+          <label><input type="checkbox" name="day" value="5" /><span>T6</span></label><label><input type="checkbox" name="day" value="6" /><span>T7</span></label>
+          <label><input type="checkbox" name="day" value="0" /><span>CN</span></label>
+        </div>
+        <label>Lúc <input name="at" type="time" value="19:00" /></label>
+      </div>
+      <label id="lessonAt" hidden>Bắt đầu lúc <input name="startAt" type="datetime-local" /></label>
+      <label>Thời gian làm (phút)
+        <input name="minutes" type="number" inputmode="numeric" min="5" max="480" step="1" value="120" required /></label>
+      <label class="check"><input type="checkbox" name="mayHint" /> 💡 Cho xin gợi ý của AI, không có đáp án</label>
+      <label class="check" id="lessonTipsRow"><input type="checkbox" name="tips" /> <span>📝 Soạn sẵn gợi ý cho từng câu, tôi xem lại rồi mới tới con</span></label>
+      <label class="check"><input type="checkbox" name="free" /> <span>🔓 Nộp xong thì mở máy ngay, tôi chấm sau</span></label>
+      <label>Môn <select name="subject"></select></label>
+      <p id="lessonHow"></p>
+      <button id="lessonSend"></button>
+    </form>
+    <div class="status" id="assignStatus" role="status"></div>
   </dialog>
 
   <dialog id="progressDialog" class="full">
@@ -1237,10 +1245,11 @@
     <section class="group">
       <label class="switch-row"><span id="looksLabel"></span><input type="checkbox" class="switch" id="looksOn" /></label>
       <p class="meta"><span data-child></span> tra từ, hỏi ngữ pháp, hỏi cách làm bài trong Góc gia đình. Hỏi bài tập thì AI chỉ hướng dẫn cách làm, không đưa đáp án; hỏi chuyện ngoài việc học thì từ chối. Lúc đang làm bài bạn giao, nút này tạm tắt.</p>
-      <details><summary>🔒 Những gì được gửi đi</summary><p>Câu con hỏi được gửi tới AI của Cloudflare (hoặc nguồn AI khác mà bạn cho con dùng, không bao giờ là Gemini). Tra từ tiếng Anh thì riêng từ đó được gửi tới từ điển mở FreeDictionaryAPI (dữ liệu Wiktionary). Con thấy trước lời nhắc rằng bạn xem lại được các câu đã hỏi.</p></details>
+      <details><summary>🔒 Những gì được gửi đi</summary><p>Câu con hỏi được gửi tới AI của Cloudflare (hoặc nguồn AI khác mà bạn cho con dùng, không bao giờ là Gemini). Tra từ tiếng Anh thì riêng từ đó được gửi tới từ điển mở FreeDictionaryAPI (dữ liệu Wiktionary). Câu và ảnh bài con nhờ bạn giải đáp thì chỉ nằm trên server nhà bạn; bạn bấm 🤖 <b>Nhờ AI soạn</b> thì mới được gửi tới AI. Con thấy trước lời nhắc rằng bạn xem lại được các câu đã hỏi.</p></details>
     </section>
     <div class="status" id="looksStatus" role="status"></div>
     <div id="looksHelps"></div>
+    <button type="button" class="secondary" id="looksGive" hidden></button>
     <div id="looksList"></div>
     <button type="button" class="remove" id="looksClear" hidden>🗑 Xóa hết</button>
   </dialog>
@@ -1269,14 +1278,28 @@
   <dialog id="helpDialog" class="full">
     <header><h2 id="helpTitle"></h2><button type="button" class="secondary small" id="helpClose">Đóng</button></header>
     <div class="help-ask" id="helpAsk"></div>
+    <div class="thumbs" id="helpPhotos"></div>
     <div class="meta" id="helpWhen"></div>
     <details id="helpSaid" hidden><summary>AI đã trả lời thế này mà con vẫn cần hỏi</summary><div class="run-text"></div></details>
     <form id="helpForm">
-      <button type="button" class="secondary" id="helpMake">🤖 Soạn nháp bằng AI</button>
-      <textarea name="text" rows="6" maxlength="4000" placeholder="Viết câu trả lời cho con" aria-label="Câu trả lời cho con"></textarea>
-      <div class="status" id="helpStatus" role="status"></div>
-      <button id="helpSend"></button>
+      <section id="helpNew">
+        <label>Đề bài, hoặc điều bạn muốn giảng <textarea name="ask" rows="3" maxlength="2000" placeholder="Tính 3/4 + 1/2"></textarea></label>
+        <label class="pick small">📷 Chụp hoặc chọn đề bài <input id="helpPaper" type="file" multiple /></label>
+        <div class="thumbs" id="helpPapers"></div>
+      </section>
+      <fieldset class="group" id="helpAi">
+        <div class="segments two" role="radiogroup" aria-label="AI soạn kiểu nào">
+          <label><input type="radio" name="way" value="hint" checked /><span>💡 Gợi ý cách làm</span></label>
+          <label><input type="radio" name="way" value="full" /><span>✅ Giải đầy đủ</span></label>
+        </div>
+        <button type="button" class="secondary" id="helpMake">🤖 Nhờ AI soạn</button>
+        <p class="meta">Gợi ý thì không có đáp án của bài. Giải đầy đủ thì có từng bước và đáp số. Bạn xem lại rồi mới gửi.</p>
+      </fieldset>
+      <textarea name="text" rows="6" maxlength="8000" placeholder="Viết câu trả lời cho con" aria-label="Câu trả lời cho con"></textarea>
+      <label class="pick small">📎 Kèm ảnh bài giải, tệp <input id="helpFiles" type="file" multiple /></label>
+      <div class="thumbs" id="helpSent"></div>
       <button type="button" class="secondary" id="helpTalk">🗣 Báo con là sẽ nói trực tiếp</button>
+      <div class="ready-foot"><div class="status" id="helpStatus" role="status"></div><button id="helpSend"></button></div>
     </form>
   </dialog>
 

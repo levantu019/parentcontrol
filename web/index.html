@@ -1286,15 +1286,22 @@
         <label>Đề bài, hoặc điều bạn muốn giảng <textarea name="ask" rows="3" maxlength="2000" placeholder="Tính 3/4 + 1/2"></textarea></label>
         <label class="pick small">📷 Chụp hoặc chọn đề bài <input id="helpPaper" type="file" multiple /></label>
         <div class="thumbs" id="helpPapers"></div>
+        <button type="button" class="secondary small" id="helpReset" hidden>🗑 Bỏ, soạn bài khác</button>
       </section>
       <fieldset class="group" id="helpAi">
+        <div id="helpWorking" hidden><div id="helpSteps" class="progress" hidden></div><div id="helpStep" role="status"></div><p class="meta" id="helpWait">Bạn đóng trang hay tắt màn hình cũng được, xong thì có thông báo.</p>
+          <div class="actions tools"><button type="button" class="secondary small" id="helpStop"></button><button type="button" class="small" id="helpAgain">Làm tiếp</button></div></div>
+        <div id="helpChoose">
         <div class="segments two" role="radiogroup" aria-label="AI soạn kiểu nào">
           <label><input type="radio" name="way" value="hint" checked /><span>💡 Gợi ý cách làm</span></label>
           <label><input type="radio" name="way" value="full" /><span>✅ Giải đầy đủ</span></label>
         </div>
         <button type="button" class="secondary" id="helpMake">🤖 Nhờ AI soạn</button>
         <p class="meta">Gợi ý thì không có đáp án của bài. Giải đầy đủ thì có từng bước và đáp số. Bạn xem lại rồi mới gửi.</p>
+        </div>
       </fieldset>
+      <div class="left low" id="helpDoubts" hidden></div>
+      <button type="button" class="secondary small" id="helpUse" hidden>📄 Thay bằng bản AI vừa soạn</button>
       <textarea name="text" rows="6" maxlength="8000" placeholder="Viết câu trả lời cho con" aria-label="Câu trả lời cho con"></textarea>
       <label class="pick small">📎 Kèm ảnh bài giải, tệp <input id="helpFiles" type="file" multiple /></label>
       <div class="thumbs" id="helpSent"></div>
